@@ -1,0 +1,5 @@
+# Secrets locaux (mot de passe Gmail, cles Google, base)
+config/*.local.php
+
+# Journaux generes par l'application
+storage/*.log
