@@ -66,7 +66,7 @@ class AuthController
     // ==============================================================
     private function findByEmail(string $email): ?UserModel
     {
-        $stmt = $this->db->prepare('SELECT * FROM users WHERE email = :email LIMIT 1');
+        $stmt = $this->db->prepare('SELECT * FROM users WHERE email = :email');
         $stmt->execute(['email' => $email]);
         $row = $stmt->fetch();
         return $row ? UserModel::fromArray($row) : null;
@@ -74,7 +74,7 @@ class AuthController
 
     public function findById(int $id): ?UserModel
     {
-        $stmt = $this->db->prepare('SELECT * FROM users WHERE id = :id LIMIT 1');
+        $stmt = $this->db->prepare('SELECT * FROM users WHERE id = :id');
         $stmt->execute(['id' => $id]);
         $row = $stmt->fetch();
         return $row ? UserModel::fromArray($row) : null;
@@ -179,7 +179,7 @@ class AuthController
         $this->updatePassword($userId, $new);
 
         // Invalide les liens de reset encore en attente
-        $this->db->prepare('UPDATE password_resets SET used_at = NOW() WHERE user_id = :id AND used_at IS NULL')
+        $this->db->prepare('UPDATE password_resets SET used_at = SYSDATE WHERE user_id = :id AND used_at IS NULL')
                  ->execute(['id' => $userId]);
 
         session_regenerate_id(true);
@@ -216,10 +216,10 @@ class AuthController
 
             $token = bin2hex(random_bytes(32));
             $stmt = $this->db->prepare(
-                'INSERT INTO password_resets (user_id, token_hash, expires_at)
-                 VALUES (:uid, :h, DATE_ADD(NOW(), INTERVAL 1 HOUR))'
+                "INSERT INTO password_resets (user_id, token_hash, expires_at)
+                 VALUES (:usr, :h, SYSDATE + INTERVAL '1' HOUR)"
             );
-            $stmt->execute(['uid' => $user->getId(), 'h' => hash('sha256', $token)]);
+            $stmt->execute(['usr' => $user->getId(), 'h' => hash('sha256', $token)]);
 
             $link = APP_URL . '/index.php?action=reset_password&token=' . $token;
             Mailer::send(
@@ -245,7 +245,7 @@ class AuthController
         }
         $stmt = $this->db->prepare(
             'SELECT * FROM password_resets
-             WHERE token_hash = :h AND used_at IS NULL AND expires_at > NOW() LIMIT 1'
+             WHERE token_hash = :h AND used_at IS NULL AND expires_at > SYSDATE'
         );
         $stmt->execute(['h' => hash('sha256', $token)]);
         return $stmt->fetch() ?: null;
@@ -269,7 +269,7 @@ class AuthController
         $this->db->beginTransaction();
         try {
             $this->updatePassword((int) $reset['user_id'], $post['new_password']);
-            $this->db->prepare('UPDATE password_resets SET used_at = NOW() WHERE id = :id')
+            $this->db->prepare('UPDATE password_resets SET used_at = SYSDATE WHERE id = :id')
                      ->execute(['id' => $reset['id']]);
             $this->db->commit();
         } catch (Throwable $e) {
@@ -390,7 +390,7 @@ class AuthController
         }
 
         $username = $base;
-        $check = $this->db->prepare('SELECT 1 FROM users WHERE username = :u LIMIT 1');
+        $check = $this->db->prepare('SELECT 1 FROM users WHERE username = :u');
         while (true) {
             $check->execute(['u' => $username]);
             if (!$check->fetch()) {
