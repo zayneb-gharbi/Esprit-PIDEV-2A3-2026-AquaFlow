@@ -1,0 +1,31 @@
+{
+  "ajouts": [
+    ".gitignore",
+    "app/Controllers/.htaccess",
+    "app/Controllers/AuthentificationC.php",
+    "app/Controllers/AuthentificationController.php",
+    "app/Controllers/DetailsController.php",
+    "app/Controllers/SocialController.php",
+    "app/Controllers/TotpC.php",
+    "app/Models/.htaccess",
+    "app/Models/Authentification.php",
+    "app/Views/.htaccess",
+    "app/Views/backoffice/pages/details.php",
+    "app/Views/frontoffice/pages/securite.php",
+    "app/Views/frontoffice/pages/social_inscription.php",
+    "app/Views/frontoffice/pages/verification.php",
+    "config/.htaccess",
+    "config/auth.local.example.php",
+    "database/.htaccess",
+    "database/amir_oracle.sql"
+  ],
+  "fichiers_communs_patch": [
+    "app/Controllers/SigninController.php",
+    "app/Views/backoffice/pages/users_list.php",
+    "app/Views/frontoffice/pages/profile.php",
+    "app/Views/frontoffice/pages/signin.php",
+    "app/helpers.php",
+    "app/routes.php",
+    "index.php"
+  ]
+}
