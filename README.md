@@ -1,111 +1,73 @@
-# AquaFlow
+AquaFlow
+Plateforme web de gestion des ressources en eau en Tunisie
 
-**Plateforme intelligente de gestion des ressources en eau en Tunisie**
+Projet académique réalisé à ESPRIT School of Engineering — Année universitaire 2026–2027, classe 2A3.
+Présentation
+AquaFlow est une application web qui facilite le suivi des problèmes liés au réseau d'eau et la gestion des compteurs et des relevés de consommation. Elle propose des espaces adaptés aux citoyens, aux plombiers et aux administrateurs.
+Modules et responsabilités
+Module	Responsable	Fonctionnalités principales
+Signalements	Omar	Déclaration, consultation et suivi des problèmes liés au réseau d'eau.
+Interventions et réparations	Mariem	Suivi des interventions et des réparations.
+Zones et affectations	Yassmine	Organisation des zones et affectation des plombiers.
+Compteurs et relevés	Zayneb	Gestion des compteurs, saisie des index et suivi de la consommation.
+Événements et ressources	Israa	Organisation des événements et des ressources.
+Facturation	Amir	Gestion des factures.
+Utilisateurs	Tous les membres	Gestion partagée des comptes et des rôles.
 
-Projet académique réalisé à **Esprit School of Engineering**, durant l'année universitaire 2026–2027.
 
-**Classe :** 2A3
+Fonctionnalités présentes dans cette version
+- Comptes et profils : inscription, connexion, modification du profil, gestion des citoyens et des plombiers.
+- Administration : approbation des comptes, gestion des statuts et consultation des utilisateurs.
+- Authentification : réinitialisation du mot de passe, vérification en deux étapes (2FA) et intégration OAuth Google/Facebook selon la configuration.
+- Signalements : création, modification, consultation, ajout de photos, affectation et suivi de l'historique.
+- Compteurs : ajout, modification, suppression, recherche, filtres et pagination.
+- Relevés : saisie des index, calcul de la consommation et vérification de la cohérence des index.
+- Tableaux de bord : statistiques sur les compteurs, la consommation et les signalements.
+- Exportation : export des données des utilisateurs, compteurs et relevés au format XLSX.
+- Historique : consultation des actions personnelles et globales selon les autorisations.
+Technologies
+- Frontend : HTML5, CSS3, JavaScript
+- Backend : PHP
+- Base de données : MySQL
+- Accès aux données : PDO
+- Serveur local : WAMP (Apache et MySQL)
+- Administration de la base : phpMyAdmin
+- Bibliothèque : PHPMailer
+- Outils : Visual Studio Code, Git et GitHub
+Architecture
+Le projet utilise l'architecture MVC (Model–View–Controller) :
+- Model : gère les données et les requêtes vers la base MySQL.
+- View : affiche les interfaces Front Office et Back Office.
+- Controller : reçoit les requêtes, applique les traitements et transmet les données aux vues.
+Le fichier index.php est le point d'entrée de l'application. Il dirige les requêtes vers les contrôleurs à l'aide des routes définies dans le projet.
+Installation
+Prérequis
+- WAMP ou un environnement équivalent.
+- PHP 8.2 ou supérieur.
+- MySQL 8.
+- Git (facultatif).
+Étapes
+1. Cloner le dépôt :
+   git clone https://github.com/zayneb-gharbi/Esprit-PIDEV-2A3-2026-AquaFlow.git
+2. Placer le dossier du projet dans le répertoire www de WAMP.
+3. Démarrer Apache et MySQL.
+4. Ouvrir phpMyAdmin et créer la base de données aquaflow.
+5. Importer le script database/aquaflow_mysql.sql.
+6. Vérifier les paramètres de connexion dans config/config.php.
+7. Accéder à l'application depuis :
+   http://localhost/AquaFlow/
+Si la base existe déjà, ne pas réimporter le schéma complet. Utiliser, si nécessaire, les scripts complémentaires présents dans le dossier database/.
+Configuration
+Les paramètres de connexion MySQL sont définis dans config/config.php. Les valeurs par défaut sont :
+- Hôte : 127.0.0.1
+- Port : 3306
+- Base : aquaflow
+- Utilisateur : root
+- Mot de passe : vide
+Les services OAuth et SMTP nécessitent leurs propres identifiants et paramètres dans les fichiers de configuration locaux. Ne jamais publier ces informations sensibles sur GitHub.
+Équipe
+Omar · Mariem · Yassmine · Zayneb · Israa · Amir
 
----
-
-## Table des matières
-
-- [Présentation](#présentation)
-- [Modules du projet](#modules-du-projet)
-- [Technologies](#technologies)
-- [Architecture](#architecture)
-- [Installation](#installation)
-- [Utilisation](#utilisation)
-- [Équipe](#équipe)
-- [Licence](#licence)
-
-## Présentation
-
-AquaFlow est une plateforme web visant à améliorer la gestion et la préservation des ressources en eau en Tunisie.
-
-Face au stress hydrique, aux fuites et aux coupures d'eau, la plateforme centralise les opérations liées au réseau de distribution et facilite la coordination entre citoyens et intervenants.
-
-## Modules du projet
-
-Le projet est organisé en six modules fonctionnels ainsi qu'un module partagé de gestion des utilisateurs.
-
-| Module | Responsable | Fonctionnalités principales |
-|---|---|---|
-| Gestion des signalements | Omar | Déclaration, localisation et suivi des problèmes liés au réseau d'eau. |
-| Gestion des interventions et des réparations | Mariem | Planification des interventions et suivi des réparations et rapports. |
-| Gestion des zones et des affectations des plombiers | Yassmine | Organisation des zones et affectation des plombiers. |
-| Gestion des compteurs et des relevés | Zayneb | Gestion des compteurs et historique des relevés de consommation. |
-| Gestion des événements et des ressources | Israa | Organisation des événements et gestion des ressources nécessaires. |
-| Gestion de la facturation | Amir | Gestion des factures et de leurs lignes de facturation. |
-| Gestion des utilisateurs | Tous les membres | Gestion partagée des comptes et des utilisateurs. |
-
-**Remarque :** Le plombier est un utilisateur possédant le rôle correspondant. Il ne constitue donc pas une entité indépendante.
-
-## Technologies
-
-- **Frontend :** HTML5, CSS3, JavaScript
-- **Backend :** PHP
-- **Base de données :** Oracle Database XE
-- **Outils :** Oracle APEX, XAMPP, Visual Studio Code, Git et GitHub
-
-## Architecture
-
-Le projet adopte l'architecture **MVC (Model–View–Controller)** :
-
-- **Model :** Gestion des données et accès à la base de données.
-- **View :** Interfaces utilisateur Front Office et Back Office.
-- **Controller :** Traitement des requêtes et coordination entre les modèles et les vues.
-
-## Installation
-
-### Prérequis
-
-- PHP
-- Oracle Database XE
-- XAMPP
-- Git
-- Visual Studio Code
-
-### Étapes
-
-1. Cloner le repository :
-
-```bash
-git clone https://github.com/zayneb-gharbi/Esprit-PIDEV-2A3-2026-AquaFlow
-cd Esprit-PIDEV-2A3-2026-AquaFlow
-```
-
-2. Placer le projet dans le répertoire `htdocs` de XAMPP.
-3. Démarrer Apache.
-4. Vérifier que l'instance Oracle XE est opérationnelle.
-5. Créer ou utiliser le schéma Oracle prévu pour le projet.
-6. Exécuter les scripts SQL nécessaires.
-7. Configurer la connexion à Oracle dans les fichiers de configuration PHP.
-
-## Utilisation
-
-Accéder à l'application depuis un navigateur à l'adresse locale correspondant au dossier du projet :
-
-```text
-http://localhost/nom_du_projet/
-```
-
-Les fonctionnalités disponibles dépendent des modules intégrés et du rôle de l'utilisateur connecté.
-
-## Équipe
-
-Projet réalisé par une équipe de sept membres dans le cadre du module Projet Web à Esprit School of Engineering.
-
-| Membre | Responsabilité |
-|---|---|
-| Omar | Signalements |
-| Mariem | Interventions et réparations |
-| Yassmine | Zones et affectations |
-| Zayneb | Compteurs et relevés |
-| Israa | Événements et ressources |
-| Amir | Facturation |
-| Tous | Gestion des utilisateurs |
-
-## Licence
-
-Projet académique réalisé à des fins pédagogiques. Aucune licence open source spécifique n'a encore été définie.
+Projet réalisé dans le cadre du module Projet Web à ESPRIT School of Engineering.
+Licence
+Projet académique réalisé à des fins pédagogiques. Aucune licence open source spécifique n'est définie.
