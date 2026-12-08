@@ -107,7 +107,7 @@ L'application comprend également des fonctions de recherche, de filtrage, de pa
 
 ## Équipe
 
-Projet réalisé par une équipe de sept membres dans le cadre du module Projet Web à ESPRIT School of Engineering.
+Projet réalisé par une équipe de 6 membres dans le cadre du module Projet Web à ESPRIT School of Engineering.
 
 | Membre | Responsabilité |
 |---|---|
