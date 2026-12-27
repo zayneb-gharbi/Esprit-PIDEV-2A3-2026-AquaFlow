@@ -1,0 +1,46 @@
+AQUAFLOW V8 + FACTURATION AMIR
+
+Base : branche zayneb, archive aquaflow_finalV8.zip,
+commit 1c7bef863684353f6609f2e508b4e92ec8bfec50.
+
+POUR AJOUTER LA FACTURATION A VOTRE V8 ACTUELLE
+
+1. Sauvegardez votre dossier V8 et exportez sa base dans phpMyAdmin.
+2. Extrayez Ajout_Facturation_Sur_V8.zip. Copiez son contenu dans le
+   dossier de votre V8, celui qui contient deja index.php.
+   Acceptez le remplacement des cinq fichiers de routes/menus/styles.
+   Ce correctif ne contient aucun dossier config : vos parametres restent.
+3. Dans phpMyAdmin, selectionnez LA MEME BASE que votre V8.
+   Importez Ajout_Facturation_V8_MySQL.sql (ou le fichier identique
+   database/ajout_facturation_mysql.sql present dans le correctif).
+   Cela ajoute uniquement facture et ligne_facture. Aucun compte SQL
+   ni nouvelle base n'est cree. Ne reimportez pas le schema complet.
+4. Gardez Apache/MySQL et, si vous l'utilisez deja, votre serveur HTTPS
+   en marche. Ouvrez votre adresse habituelle et connectez-vous.
+   Admin : menu Gestion des factures. Citoyen : menu Mes factures.
+   Adresse de la page : index.php?page=factures.
+
+Gardez le meme nom de dossier, la meme adresse du site et le meme
+compte SQL : cela conserve les chemins et retours Google/Facebook.
+Le correctif est reserve a la V8 verifiee ; il ne fonctionne pas seul.
+
+ARCHIVE COMPLETE POUR VERIFICATION OU NOUVELLE COPIE
+
+Integration_V8_Facturation_MySQL.zip contient le projet integre complet,
+sauf les configurations privees auth.local.php et mail.local.php.
+Reprenez le dossier config de votre V8 fonctionnelle, avec sa meme
+cle de chiffrement A2F, ses identifiants Google/Facebook et SQL.
+Ne remplacez pas vos parametres locaux par les fichiers .example.php.
+Cette archive ne contient aucun compte de demonstration ajoute.
+
+DETAILS ET TESTS
+
+docs/FACTURATION.md : fonctions, architecture et limites.
+docs/TESTER_FACTURATION.md : essai guide avec une facture de 42.500 DT.
+docs/RAPPORT_TESTS_FACTURATION_V8.md : verifications reellement executees.
+MANIFESTE_FACTURATION_V8.json : fichiers ajoutes/modifies et version source.
+
+La facturation conserve les controles d'acces A2F/Google/Facebook de V8.
+Les essais OAuth automatises utilisent des fournisseurs simules ; les
+connexions reelles dependent toujours de vos configurations existantes.
+Facebook exige le HTTPS deja prevu par V8.

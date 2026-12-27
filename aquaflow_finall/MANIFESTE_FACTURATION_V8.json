@@ -1,0 +1,116 @@
+{
+  "source": {
+    "repository": "zayneb-gharbi/Esprit-PIDEV-2A3-2026-AquaFlow",
+    "branch": "zayneb",
+    "commit": "1c7bef863684353f6609f2e508b4e92ec8bfec50",
+    "archive": "aquaflow_finalV8.zip",
+    "archive_git_blob": "434967694e076c7fe5e692d136def46842e0fc7b"
+  },
+  "github_changed": false,
+  "database": "Same V8 connection/account/database; additive migration only: facture and ligne_facture.",
+  "existing_files_modified": [
+    {
+      "path": "app/Views/backend/partials/head.php",
+      "before_sha256": "8c3cbcb26ef4f9ee64c8bd593382035b7635c5f4c13e37e167fe7fe640175788",
+      "after_sha256": "6a3a557690d45446e6001bbf2e487a63feb1ecbe39b1ea26e867d7899a68bc4f"
+    },
+    {
+      "path": "app/Views/backend/partials/sidebar.php",
+      "before_sha256": "72055fcd6eea64e6eab9917eeeb3289b90b371d72effeca26ec1aea754f48445",
+      "after_sha256": "cf1f48e7e5654020fa78b513c98bc9b819a9dacdbaae2245715334417dd878a1"
+    },
+    {
+      "path": "app/Views/frontend/partials/head.php",
+      "before_sha256": "3188c4aa57f281525925d657bfe019f25380c893ba2fda39bedfb7c42ecd8e80",
+      "after_sha256": "f655b5e84683db0a9434e74eb29b2134d7d28eb4e652e3fed884c7cb7cd12ce6"
+    },
+    {
+      "path": "app/Views/frontend/partials/sidebar.php",
+      "before_sha256": "3d5ca96d3f851a7d195cfefdae43486303814ab80918de2c7756591a83e2ca5a",
+      "after_sha256": "53a703eb01d2d7808b7eecda12b84256d69ebe998f1b8ba6a4d66009029e66fd"
+    },
+    {
+      "path": "index.php",
+      "before_sha256": "a4c073afbd64ab4bfa58d2e67100c3d19394dbed78f6efbe6d0c5c002ec94a96",
+      "after_sha256": "c9fc392a2d1dbff0d16837bd8857106827ee4365cb40a6cdd98a00c5aa1a5311"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "LIRE_FACTURATION_V8.txt",
+      "sha256": "e9764b17fbc604b7fd6d53c11e475896c3916876984e7ffafa0923d4742b0a96"
+    },
+    {
+      "path": "app/Controllers/FacturationController.php",
+      "sha256": "b983d01bdf01082709552a132d620fbc6eb3e54ff76186676e2a7dc8457b8f48"
+    },
+    {
+      "path": "app/Controllers/FactureC.php",
+      "sha256": "ce274e05ea62badb53dfc58939d5f7bc1026ae7d5f469ad1dfaa0a8ccae1dd1b"
+    },
+    {
+      "path": "app/Controllers/FacturePdf.php",
+      "sha256": "63c925a489631c4f3a4dbeeb0aa3d20e7dd1c82b9907ffd059a1da9fe1a78f29"
+    },
+    {
+      "path": "app/Models/Facture.php",
+      "sha256": "20e8b848cb898b6ac191cb08b1f175ea87ec125b9912eed669db6a331dd7aee2"
+    },
+    {
+      "path": "app/Models/LigneFacture.php",
+      "sha256": "4c2f4b856d5e0ad2a4edfe16f57e94857a581154396cb7d0c9f8d99e3a27e92d"
+    },
+    {
+      "path": "app/Views/assets/css/facturation.css",
+      "sha256": "1d8bf6a582193a118dc0a0cb8576eed86f5d51c064963175fdb9b4c05ade2e5f"
+    },
+    {
+      "path": "app/Views/backend/pages/facture_detail.php",
+      "sha256": "d32f5d7e9db697e1d69549f8ffcc96c2c0b4f4798bf8a715e6c4af17fa58da3b"
+    },
+    {
+      "path": "app/Views/backend/pages/facture_form.php",
+      "sha256": "187c511d6e836b86904fd267a0c8f7f203754d932face049c1413e9fc851932a"
+    },
+    {
+      "path": "app/Views/backend/pages/factures.php",
+      "sha256": "37dd86501b184a7b80c3f011701fa8bdc8f8fe13d630f270dd3df4cce0ee3b3d"
+    },
+    {
+      "path": "app/Views/frontend/pages/facture_detail.php",
+      "sha256": "b9e372f4e424cc78e2cdf9ad03d4ae852d42bd7bc8337eae6be650b2c80a2b01"
+    },
+    {
+      "path": "app/Views/frontend/pages/factures.php",
+      "sha256": "9fb0af08785981f6190cf1211e082b5b3dd5af751c7f09735de28bd589089434"
+    },
+    {
+      "path": "database/ajout_facturation_mysql.sql",
+      "sha256": "f0b4898272e526d6574d0593cb246a1ede3971ba379c22a41598eb8bd5c398c8"
+    },
+    {
+      "path": "database/verification_facturation.sql",
+      "sha256": "6d0e018e0cf0f47788c630a0c233a4c0182b1348f3ebdddf9f238e0bbe543cba"
+    },
+    {
+      "path": "docs/FACTURATION.md",
+      "sha256": "71b0c54ae27df21e7bb46d6858492adcb6b43fc85519dd5e33c70f4cd9be1ed2"
+    },
+    {
+      "path": "docs/RAPPORT_TESTS_FACTURATION_V8.md",
+      "sha256": "1df52bce3b1cad9ed40933c0938b0b329b8a4c6335f37c53eca233483c8b0e38"
+    },
+    {
+      "path": "docs/TESTER_FACTURATION.md",
+      "sha256": "ebe98191b766300d04a061f42f695e1e3c7224f003c2d192c05d4e16c6db4bcc"
+    }
+  ],
+  "other_original_files_unchanged": 126,
+  "private_configs_omitted_from_complete_zip": [
+    "config/auth.local.php",
+    "config/mail.local.php"
+  ],
+  "private_configs_instruction": "Keep your existing config folder, account settings and A2F encryption key. The overlay contains no config files.",
+  "overlay_instruction": "Apply only to the verified V8, preserving the existing deployment folder and URL.",
+  "manifest_excludes_own_hash": true
+}

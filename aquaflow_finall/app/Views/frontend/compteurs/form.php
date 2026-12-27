@@ -1,0 +1,21 @@
+<?php $pageTitle = !empty($item['ID_COMPTEUR']) ? 'Modifier le compteur' : 'Ajouter un compteur'; $fieldErrors = $fieldErrors ?? []; ?>
+<?php if (!empty($formError)): ?><div class="flash error" role="alert"><?= e($formError) ?></div><?php endif; ?>
+<div class="formbox">
+  <div class="heading"><div><h2><?= e($pageTitle) ?></h2><p>Informations du compteur et du citoyen associé.</p></div><a class="btn light" href="<?= af_url('compteurs') ?>">Retour</a></div>
+  <form class="gridform" data-check novalidate method="post" action="<?= af_url('compteur-save') ?>">
+    <input type="hidden" name="af_csrf" value="<?= af_csrf() ?>">
+    <?php if (!empty($item['ID_COMPTEUR'])): ?><input type="hidden" name="id" value="<?= (int)$item['ID_COMPTEUR'] ?>"><?php endif; ?>
+    <label>Numéro de série *<input name="numero_serie" value="<?= e($item['NUMERO_SERIE'] ?? '') ?>" placeholder="CMP-001" maxlength="30" required><?php if (!empty($fieldErrors['numero_serie'])): ?><small class="field-error"><?= e($fieldErrors['numero_serie']) ?></small><?php endif; ?></label>
+    <?php if (af_is_admin()): ?>
+      <label>Citoyen *<select name="id_user" required><option value="">Choisir un citoyen</option><?php foreach ($citizens as $citizen): ?><option value="<?= (int)$citizen['ID_USER'] ?>" <?= (string)($item['ID_USER'] ?? '') === (string)$citizen['ID_USER'] ? 'selected' : '' ?>><?= e($citizen['PRENOM'] . ' ' . $citizen['NOM'] . ' — ' . $citizen['EMAIL']) ?></option><?php endforeach; ?></select><?php if (!empty($fieldErrors['id_user'])): ?><small class="field-error"><?= e($fieldErrors['id_user']) ?></small><?php endif; ?></label>
+    <?php else: ?>
+      <label>Citoyen *<select name="id_user" required><option value="<?= (int)af_current_user_id() ?>" selected><?= e(trim(($_SESSION['prenom'] ?? '').' '.($_SESSION['nom'] ?? '')) ?: 'Citoyen') ?></option></select><?php if (!empty($fieldErrors['id_user'])): ?><small class="field-error"><?= e($fieldErrors['id_user']) ?></small><?php endif; ?></label>
+    <?php endif; ?>
+    <label>Adresse *<input name="adresse" value="<?= e($item['ADRESSE'] ?? '') ?>" maxlength="200" required><?php if (!empty($fieldErrors['adresse'])): ?><small class="field-error"><?= e($fieldErrors['adresse']) ?></small><?php endif; ?></label>
+    <label>Gouvernorat *<select name="ville" required><option value="">Choisir un gouvernorat</option><?php foreach (['Tunis','Ariana','Ben Arous','Manouba','Nabeul','Bizerte','Béja','Jendouba','Le Kef','Siliana','Sousse','Monastir','Mahdia','Sfax','Kairouan','Kasserine','Sidi Bouzid','Gabès','Médenine','Tataouine','Gafsa','Tozeur','Kébili','Zaghouan'] as $governorate): ?><option value="<?= e($governorate) ?>" <?= ($item['VILLE'] ?? '') === $governorate ? 'selected' : '' ?>><?= e($governorate) ?></option><?php endforeach; ?></select><?php if (!empty($fieldErrors['ville'])): ?><small class="field-error"><?= e($fieldErrors['ville']) ?></small><?php endif; ?></label>
+    <label>Date d’installation *<input type="date" name="date_installation" value="<?= isset($item['DATE_INSTALLATION']) && $item['DATE_INSTALLATION'] !== '' ? e(date('Y-m-d', strtotime($item['DATE_INSTALLATION']))) : date('Y-m-d') ?>" required><?php if (!empty($fieldErrors['date_installation'])): ?><small class="field-error"><?= e($fieldErrors['date_installation']) ?></small><?php endif; ?></label>
+    <label>Statut *<select name="statut" required><?php foreach (['ACTIF','EN_PANNE','REMPLACE'] as $status): ?><option value="<?= $status ?>" <?= ($item['STATUT'] ?? 'ACTIF') === $status ? 'selected' : '' ?>><?= $status ?></option><?php endforeach; ?></select><?php if (!empty($fieldErrors['statut'])): ?><small class="field-error"><?= e($fieldErrors['statut']) ?></small><?php endif; ?></label>
+    <label class="wide">Motif *<textarea name="motif" rows="3" maxlength="250" required placeholder="Première installation, remplacement d’un compteur défectueux... "><?= e($item['MOTIF'] ?? '') ?></textarea><?php if (!empty($fieldErrors['motif'])): ?><small class="field-error"><?= e($fieldErrors['motif']) ?></small><?php endif; ?><small>Raison de l’installation ou du remplacement (250 caractères maximum).</small></label>
+    <div class="wide"><button class="btn primary" type="submit">Enregistrer</button></div>
+  </form>
+</div>
