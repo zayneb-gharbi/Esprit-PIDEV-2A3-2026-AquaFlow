@@ -6,21 +6,42 @@ class RessourceEvenement
     public const STATUTS = ['reserve' => 'Réservé', 'confirme' => 'Confirmé'];
 
     public function __construct(
-        public ?int $id = null,
-        public int $evenement_id = 0,
-        public string $nom = '',
-        public string $type = 'materiel',
-        public int $quantite = 1,
-        public float $cout_unitaire = 0,
-        public string $statut = 'reserve'
+        private ?int $id = null,
+        private int $evenement_id = 0,
+        private string $nom = '',
+        private string $type = 'materiel',
+        private int $quantite = 1,
+        private float $cout_unitaire = 0,
+        private string $statut = 'reserve'
     ) {}
+
+    public function getId(): ?int { return $this->id; }
+    public function setId(?int $id): void { $this->id = $id; }
+
+    public function getEvenementId(): int { return $this->evenement_id; }
+    public function setEvenementId(int $evenement_id): void { $this->evenement_id = $evenement_id; }
+
+    public function getNom(): string { return $this->nom; }
+    public function setNom(string $nom): void { $this->nom = $nom; }
+
+    public function getType(): string { return $this->type; }
+    public function setType(string $type): void { $this->type = $type; }
+
+    public function getQuantite(): int { return $this->quantite; }
+    public function setQuantite(int $quantite): void { $this->quantite = $quantite; }
+
+    public function getCoutUnitaire(): float { return $this->cout_unitaire; }
+    public function setCoutUnitaire(float $cout_unitaire): void { $this->cout_unitaire = $cout_unitaire; }
+
+    public function getStatut(): string { return $this->statut; }
+    public function setStatut(string $statut): void { $this->statut = $statut; }
 
     public static function fromPost(array $p): self
     {
         return new self(
             !empty($p['id']) ? (int)$p['id'] : null, (int)($p['evenement_id'] ?? 0), trim($p['nom'] ?? ''),
             $p['type'] ?? '', (int)($p['quantite'] ?? 0),
-            (float)str_replace(',', '.', $p['cout_unitaire'] ?? '0'), $p['statut'] ?? ''
+            is_numeric($c = str_replace(',', '.', trim($p['cout_unitaire'] ?? ''))) ? (float)$c : -1, $p['statut'] ?? ''
         );
     }
 

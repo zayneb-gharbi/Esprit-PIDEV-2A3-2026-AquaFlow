@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Africa/Tunis');
 // Fonctions utilitaires : session sécurisée, échappement, flash, CSRF, rendu, dates et phases
 session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
 session_start();
@@ -116,6 +117,90 @@ function icone(string $nom): string
         'sortie'      => '<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/>',
         'entree'      => '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 8l-4 4 4 4M6 12h11"/>',
         'ajout'       => '<circle cx="12" cy="8" r="3.5"/><path d="M4 20c.6-3.6 3.5-5.5 8-5.5M18 14v6M15 17h6"/>',
+        'recherche'   => '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+        'filtre'      => '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
+        'enveloppe'   => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+        'telephone'   => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+        'corbeille'   => '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+        'lieu'        => '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+        'horloge'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        'agenda'      => '<rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2"/>',
+        'planning'    => '<path d="M4 3v18"/><path d="M8 6h7M11 12h9M8 18h6"/>',
+        'imprimer'    => '<path d="M7 9V3h10v6"/><path d="M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/>',
+        'chevron'     => '<path d="M9 6l6 6-6 6"/>',
     ];
     return '<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$nom] ?? '') . '</svg>';
 }
+
+// ---------- Jauge de places (citoyen) ----------
+/** Remplissage d'un événement : pourcentage, classe CSS (ok / presque / complet) et texte. « Presque complet » dès 80 %. */
+function jauge(int $capacite, int $inscrits): array
+{
+    $pct = $capacite > 0 ? min(100, (int)round($inscrits * 100 / $capacite)) : 0;
+    $reste = max(0, $capacite - $inscrits);
+    if ($reste === 0) return ['pct' => 100, 'classe' => 'complet', 'texte' => 'Complet'];
+    if ($pct >= 80) return ['pct' => $pct, 'classe' => 'presque', 'texte' => 'Presque complet · ' . $reste . ' restante' . ($reste > 1 ? 's' : '')];
+    return ['pct' => $pct, 'classe' => 'ok', 'texte' => $reste . ' place' . ($reste > 1 ? 's' : '') . ' restante' . ($reste > 1 ? 's' : '')];
+}
+
+// ---------- Calendrier mensuel ----------
+const MOIS_LONGS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+const JOURS_COURTS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+
+/** Mois demandé dans l'URL (?mois=2026-12) ; mois courant par défaut */
+function mois_demande(): array
+{
+    if (preg_match('/^(20\d{2})-(0[1-9]|1[0-2])$/', (string)($_GET['mois'] ?? ''), $m)) return [(int)$m[1], (int)$m[2]];
+    return [(int)date('Y'), (int)date('n')];
+}
+
+/** Mois voisin au format AAAA-MM (delta = -1 ou +1) */
+function mois_voisin(int $annee, int $mois, int $delta): string
+{
+    $d = new DateTime(sprintf('%04d-%02d-01', $annee, $mois));
+    $d->modify(($delta < 0 ? '-' : '+') . '1 month');
+    return $d->format('Y-m');
+}
+
+/** Grille d'un mois : semaines du lundi au dimanche ; chaque case contient les événements qui ont lieu ce jour-là */
+function calendrier_mois(int $annee, int $mois, array $evenements): array
+{
+    $premier = new DateTime(sprintf('%04d-%02d-01', $annee, $mois));
+    $nbJours = (int)$premier->format('t');
+    $decalage = (int)$premier->format('N') - 1;               // 0 = lundi
+    $cur = clone $premier;
+    if ($decalage > 0) $cur->modify('-' . $decalage . ' day');
+    $semaines = [];
+    for ($s = 0, $nb = (int)ceil(($decalage + $nbJours) / 7); $s < $nb; $s++) {
+        $sem = [];
+        for ($j = 0; $j < 7; $j++) {
+            $jour = $cur->format('Y-m-d');
+            $sem[] = ['date' => $jour, 'num' => (int)$cur->format('j'), 'dans' => (int)$cur->format('n') === $mois,
+                'events' => array_values(array_filter($evenements, fn($e) => substr($e['date_debut'], 0, 10) <= $jour && substr($e['date_fin'], 0, 10) >= $jour))];
+            $cur->modify('+1 day');
+        }
+        $semaines[] = $sem;
+    }
+    return $semaines;
+}
+
+// ---------- Billet d'inscription ----------
+/** Code de réservation d'une inscription (ligne de la table participation) : AQF-événement-inscription-contrôle */
+function code_billet(array $p): string
+{
+    $ctrl = strtoupper(substr(hash('sha256', 'aquaflow|' . $p['id'] . '|' . $p['evenement_id'] . '|' . $p['utilisateur_id']), 0, 4));
+    return 'AQF-' . str_pad((string)$p['evenement_id'], 3, '0', STR_PAD_LEFT) . '-' . str_pad((string)$p['id'], 4, '0', STR_PAD_LEFT) . '-' . $ctrl;
+}
+
+/** Code-barres décoratif dérivé du code de réservation (illustration du billet, non scannable) */
+function code_barres(string $code): string
+{
+    $h = hash('sha256', $code); $x = 0; $barres = '';
+    for ($i = 0; $i < 56; $i++) {
+        $w = 1 + (hexdec($h[$i]) % 3);
+        if ($i % 2 === 0) $barres .= '<rect x="' . $x . '" y="0" width="' . $w . '" height="48"/>';
+        $x += $w;
+    }
+    return '<svg class="barres" viewBox="0 0 ' . $x . ' 48" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">' . $barres . '</svg>';
+}
+

@@ -2,7 +2,7 @@
 // Rôles (admin, plombier, user) — contrôle côté serveur.
 // Version sans écran de connexion : chaque interface ouvre automatiquement son compte de démonstration
 // (back office = administrateur, front office = citoyen). Chaque interface a sa propre session.
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../models/UtilisateurModel.php';
 require_once __DIR__ . '/../models/Utilisateur.php';
 
 class Auth
@@ -15,9 +15,7 @@ class Auth
     {
         if (self::estConnecte()) return;
         $code = array_search($role, Utilisateur::ROLES, true) ?: 'C';   // admin → 'A', plombier → 'P', user → 'C'
-        $st = Database::pdo()->prepare("SELECT * FROM utilisateur WHERE role = ? AND statut = 'actif' ORDER BY id_user LIMIT 1");
-        $st->execute([$code]);
-        $u = $st->fetch();
+        $u = (new UtilisateurModel())->premierActif($code);
         if (!$u) exit('Aucun compte de démonstration trouvé : importez sql/schema.sql dans phpMyAdmin.');
         self::connecter(Utilisateur::normaliser($u));
     }

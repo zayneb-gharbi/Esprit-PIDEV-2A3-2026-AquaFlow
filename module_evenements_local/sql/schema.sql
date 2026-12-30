@@ -3,7 +3,6 @@
 -- Ce script SUPPRIME puis recrée toute la base « aquaflow_events » (uniquement celle-là) :
 -- aucune erreur de clé étrangère possible, quel que soit l'état précédent. Il peut être réimporté à volonté.
 -- Il ne touche à AUCUNE autre base (la base « aquaflow » du groupe n'est pas concernée).
--- Pour l'intégration plus tard : voir sql/schema_integration_groupe.sql
 -- ============================================================================================
 DROP DATABASE IF EXISTS aquaflow_events;
 CREATE DATABASE aquaflow_events CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

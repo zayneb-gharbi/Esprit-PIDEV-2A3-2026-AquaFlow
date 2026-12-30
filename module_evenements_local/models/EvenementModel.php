@@ -1,8 +1,9 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../models/Evenement.php';
+require_once __DIR__ . '/Evenement.php';
+require_once __DIR__ . '/RessourceEvenement.php';
 
-class EvenementC
+class EvenementModel
 {
     private PDO $db;
     public function __construct() { $this->db = Database::pdo(); }
@@ -57,13 +58,13 @@ class EvenementC
     {
         $st = $this->db->prepare('INSERT INTO evenement (titre,description,lieu,date_debut,date_fin,capacite_max,statut,categorie,createur_id)
                                   VALUES (?,?,?,?,?,?,?,?,?)');
-        $st->execute([$e->titre, $e->description, $e->lieu, $e->date_debut, $e->date_fin, $e->capacite_max, $e->statut, $e->categorie, $createurId]);
+        $st->execute([$e->getTitre(), $e->getDescription(), $e->getLieu(), $e->getDateDebut(), $e->getDateFin(), $e->getCapaciteMax(), $e->getStatut(), $e->getCategorie(), $createurId]);
     }
 
     public function modifier(Evenement $e): void
     {
         $st = $this->db->prepare('UPDATE evenement SET titre=?,description=?,lieu=?,date_debut=?,date_fin=?,capacite_max=?,statut=?,categorie=? WHERE id=?');
-        $st->execute([$e->titre, $e->description, $e->lieu, $e->date_debut, $e->date_fin, $e->capacite_max, $e->statut, $e->categorie, $e->id]);
+        $st->execute([$e->getTitre(), $e->getDescription(), $e->getLieu(), $e->getDateDebut(), $e->getDateFin(), $e->getCapaciteMax(), $e->getStatut(), $e->getCategorie(), $e->getId()]);
     }
 
     public function changerStatut(int $id, string $statut): void
@@ -105,6 +106,43 @@ class EvenementC
         return $e + ['ressources' => $r['total'], 'budget' => $r['budget'], 'personnes' => $p['personnes']];
     }
 
+    /**
+     * Règle avancée « indice de préparation » (0 à 100), calculée à partir de l'événement ET de ses ressources (jointure 1-N) :
+     *  - 40 pts : personnel affecté (1 personne pour 20 places de capacité) ;
+     *  - 30 pts : part des ressources confirmées ;
+     *  - 30 pts : présence de la ressource indispensable à la catégorie (ex. Maintenance → véhicule).
+     * Un événement en attente ne peut être approuvé que si l'indice atteint Evenement::SEUIL_PREPARATION.
+     */
+    public function indicePreparation(array $ev): array
+    {
+        $st = $this->db->prepare('SELECT type, quantite, statut FROM ressource_evenement WHERE evenement_id = ?');
+        $st->execute([$ev['id']]);
+        $res = $st->fetchAll();
+
+        $personnel = 0; $confirmes = 0; $types = [];
+        foreach ($res as $r) {
+            $types[$r['type']] = true;
+            if ($r['type'] === 'personnel') $personnel += (int)$r['quantite'];
+            if ($r['statut'] === 'confirme') $confirmes++;
+        }
+        $requis = max(1, (int)ceil((int)$ev['capacite_max'] / 20));
+        $type = Evenement::RESSOURCE_REQUISE[$ev['categorie']] ?? null;
+
+        $a = min(40, (int)round(40 * $personnel / $requis));
+        $b = $res ? (int)round(30 * $confirmes / count($res)) : 0;
+        $c = ($type === null || isset($types[$type])) ? 30 : 0;
+
+        return [
+            'score' => $a + $b + $c,
+            'seuil' => Evenement::SEUIL_PREPARATION,
+            'details' => [
+                ['label' => "Personnel affecté ($personnel sur $requis requis)", 'pts' => $a, 'max' => 40],
+                ['label' => 'Ressources confirmées (' . $confirmes . ' sur ' . count($res) . ')', 'pts' => $b, 'max' => 30],
+                ['label' => 'Ressource indispensable : ' . ($type ? RessourceEvenement::TYPES[$type] : 'aucune'), 'pts' => $c, 'max' => 30],
+            ],
+        ];
+    }
+
     public function compterAttente(): int
     {
         return (int)$this->db->query("SELECT COUNT(*) FROM evenement WHERE statut = 'en_attente'")->fetchColumn();
@@ -118,7 +156,7 @@ class EvenementC
         if (in_array($ev['statut'], ['en_attente', 'rejete'], true)) return null;
         $st = $this->db->prepare('SELECT COUNT(*) FROM participation WHERE evenement_id = ?');
         $st->execute([$ev['id']]);
-        if ((int)$st->fetchColumn() > 0 && !in_array($ev['statut'], ['annule', 'termine'], true))
+        if ((int)$st->fetchColumn() > 0 && !in_array(phase($ev), ['annule', 'termine'], true))
             return 'Impossible : des participants sont inscrits. Annulez d\'abord l\'événement.';
         $st = $this->db->prepare("SELECT COUNT(*) FROM ressource_evenement WHERE evenement_id = ? AND statut = 'confirme'");
         $st->execute([$ev['id']]);
@@ -130,17 +168,17 @@ class EvenementC
     public function verifierRegles(Evenement $e): array
     {
         $err = [];
-        if ($e->id) {
+        if ($e->getId()) {
             $st = $this->db->prepare("SELECT COALESCE(SUM(quantite),0) FROM ressource_evenement WHERE evenement_id = ? AND type = 'personnel'");
-            $st->execute([$e->id]);
-            if ((int)$st->fetchColumn() > $e->capacite_max) $err['capacite_max'] = 'La capacité est inférieure au personnel déjà affecté.';
+            $st->execute([$e->getId()]);
+            if ((int)$st->fetchColumn() > $e->getCapaciteMax()) $err['capacite_max'] = 'La capacité est inférieure au personnel déjà affecté.';
             $st = $this->db->prepare('SELECT COALESCE(SUM(nb_personnes),0) FROM participation WHERE evenement_id = ?');
-            $st->execute([$e->id]);
+            $st->execute([$e->getId()]);
             $ins = (int)$st->fetchColumn();
-            if ($ins > $e->capacite_max && !isset($err['capacite_max']))
+            if ($ins > $e->getCapaciteMax() && !isset($err['capacite_max']))
                 $err['capacite_max'] = 'La capacité est inférieure au nombre de personnes déjà inscrites (' . $ins . ').';
         }
-        if ($e->statut === 'termine' && strtotime($e->date_debut) > time())
+        if ($e->getStatut() === 'termine' && strtotime($e->getDateDebut()) > time())
             $err['statut'] = 'Un événement futur ne peut pas être marqué « Terminé ».';
         return $err;
     }

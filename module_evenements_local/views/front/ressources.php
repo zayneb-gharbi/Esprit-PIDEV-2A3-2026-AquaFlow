@@ -1,14 +1,14 @@
-<p class="eyebrow">ESPACE CITOYEN</p>
+<div class="head"><div><p class="eyebrow">ESPACE CITOYEN</p>
 <h1>Ressources</h1>
-<p class="sub">Retrouvez les ressources prévues pour chaque événement. Cette page est en consultation seule.</p>
+<p class="sub">Retrouvez les ressources prévues pour chaque événement. Cette page est en consultation seule.</p></div></div>
 <form class="filters" method="get">
   <input type="hidden" name="a" value="ressources">
-  <input type="text" name="q" placeholder="Rechercher une ressource" value="<?= e($q) ?>">
+  <label class="search"><?= icone('recherche') ?><input type="text" name="q" placeholder="Rechercher une ressource" value="<?= e($q) ?>"></label>
   <select name="type"><option value="">Tous les types</option>
     <?php foreach (RessourceEvenement::TYPES as $k => $l): ?><option value="<?= $k ?>" <?= $ty === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select>
   <select name="evenement_id"><option value="0">Tous les événements</option>
     <?php foreach ($events as $e1): ?><option value="<?= (int)$e1['id'] ?>" <?= $ev == $e1['id'] ? 'selected' : '' ?>><?= e($e1['titre']) ?></option><?php endforeach; ?></select>
-  <button class="btn ghost">Filtrer</button>
+  <button class="btn dark"><?= icone('filtre') ?> Filtrer</button>
 </form>
 <div class="fcards">
 <?php foreach ($rows as $r):

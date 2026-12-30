@@ -15,6 +15,15 @@ $aff = in_array($ev['statut'], ['en_attente', 'rejete'], true) ? $ev['statut'] :
     <div><small>DURÉE</small><b><?= e(duree($ev)) ?></b></div>
   </div>
   <p class="dtext"><?= nl2br(e($ev['description'])) ?></p>
+  <?php if (!empty($prep)): ?>
+  <div class="prep">
+    <h2>Indice de préparation : <?= (int)$prep['score'] ?>/100 <small class="muted">(minimum <?= (int)$prep['seuil'] ?> pour approuver)</small></h2>
+    <div style="height:10px;max-width:420px;border-radius:6px;overflow:hidden;background:rgba(127,127,127,.25)"><div style="height:100%;width:<?= (int)$prep['score'] ?>%;background:<?= $prep['score'] >= $prep['seuil'] ? '#22c55e' : '#f59e0b' ?>"></div></div>
+    <ul>
+      <?php foreach ($prep['details'] as $d): ?><li><?= e($d['label']) ?> : <b><?= (int)$d['pts'] ?>/<?= (int)$d['max'] ?></b></li><?php endforeach; ?>
+    </ul>
+  </div>
+  <?php endif; ?>
   <div class="row">
     <?php if (Auth::peutGererEvenement($ev)): ?><a class="btn ghost" href="admin.php?c=evenement&a=edit&id=<?= $ev['id'] ?>">Modifier</a><?php endif; ?>
     <?php if ($admin && $ev['statut'] === 'en_attente'): ?>
@@ -35,7 +44,7 @@ $aff = in_array($ev['statut'], ['en_attente', 'rejete'], true) ? $ev['statut'] :
         <td><a class="mail" href="tel:<?= e($p['telephone']) ?>"><?= e($p['telephone']) ?></a></td>
         <td><?= (int)$p['nb_personnes'] ?></td><td><?= e(date('d/m/Y H:i', strtotime($p['date_inscription']))) ?></td></tr>
       <?php endforeach; ?></table></div>
-    <p><a class="btn ghost" href="admin.php?c=participation&a=export&evenement_id=<?= $ev['id'] ?>">⬇ Exporter en CSV</a></p>
+    <p><a class="btn ghost" href="admin.php?c=participation&a=export&evenement_id=<?= $ev['id'] ?>">⬇ Exporter vers Excel</a></p>
     <?php else: ?><p class="empty">Aucun participant inscrit.</p><?php endif; ?>
   <?php endif; ?>
 </div>

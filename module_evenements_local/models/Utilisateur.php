@@ -3,15 +3,39 @@
 class Utilisateur
 {
     public function __construct(
-        public ?int $id = null,
-        public string $nom = '',
-        public string $prenom = '',
-        public string $email = '',
-        public string $telephone = '',
-        public string $mot_de_passe = '',
-        public string $confirmation = '',
-        public string $role = 'user'
+        private ?int $id = null,
+        private string $nom = '',
+        private string $prenom = '',
+        private string $email = '',
+        private string $telephone = '',
+        private string $mot_de_passe = '',
+        private string $confirmation = '',
+        private string $role = 'user'
     ) {}
+
+    public function getId(): ?int { return $this->id; }
+    public function setId(?int $id): void { $this->id = $id; }
+
+    public function getNom(): string { return $this->nom; }
+    public function setNom(string $nom): void { $this->nom = $nom; }
+
+    public function getPrenom(): string { return $this->prenom; }
+    public function setPrenom(string $prenom): void { $this->prenom = $prenom; }
+
+    public function getEmail(): string { return $this->email; }
+    public function setEmail(string $email): void { $this->email = $email; }
+
+    public function getTelephone(): string { return $this->telephone; }
+    public function setTelephone(string $telephone): void { $this->telephone = $telephone; }
+
+    public function getMotDePasse(): string { return $this->mot_de_passe; }
+    public function setMotDePasse(string $mot_de_passe): void { $this->mot_de_passe = $mot_de_passe; }
+
+    public function getConfirmation(): string { return $this->confirmation; }
+    public function setConfirmation(string $confirmation): void { $this->confirmation = $confirmation; }
+
+    public function getRole(): string { return $this->role; }
+    public function setRole(string $role): void { $this->role = $role; }
 
     public static function fromPost(array $p): self
     {
@@ -33,16 +57,6 @@ class Utilisateur
 
     private const RE_NOM = '/^\p{L}[\p{L}\s\'-]{1,49}$/u';
     private const RE_TEL = '/^(\+216)?[0-9]{8}$/';
-
-    /** Inscription complète (coordonnées + mot de passe) */
-    public function valider(): array
-    {
-        $err = $this->validerCoordonnees();
-        if (strlen($this->mot_de_passe) < 8 || !preg_match('/[A-Za-z]/', $this->mot_de_passe) || !preg_match('/\d/', $this->mot_de_passe))
-            $err['mot_de_passe'] = 'Au moins 8 caractères, avec une lettre et un chiffre.';
-        if ($this->mot_de_passe !== $this->confirmation) $err['confirmation'] = 'Les mots de passe ne correspondent pas.';
-        return $err;
-    }
 
     /** Coordonnées d'un participant (formulaire d'inscription sans compte) */
     public function validerCoordonnees(): array

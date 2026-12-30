@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="300" viewBox="0 0 1600 300">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9eefc"/><stop offset=".55" stop-color="#a9d6f5"/><stop offset="1" stop-color="#5fb2ea"/>
+    </linearGradient>
+    <radialGradient id="eau" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#0d6fb8"/><stop offset=".6" stop-color="#2b97dc"/><stop offset="1" stop-color="#7cc4f2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goutte" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f7ff"/><stop offset=".45" stop-color="#5bb4ec"/><stop offset="1" stop-color="#0b64a8"/>
+    </linearGradient>
+    <linearGradient id="feuille" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a6dc6a"/><stop offset="1" stop-color="#2f8f3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="300" fill="url(#fond)"/>
+  <!-- reflets flous -->
+  <circle cx="420" cy="70" r="70" fill="#fff" opacity=".18"/><circle cx="640" cy="210" r="46" fill="#fff" opacity=".14"/>
+  <circle cx="860" cy="60" r="34" fill="#fff" opacity=".16"/><circle cx="980" cy="150" r="22" fill="#fff" opacity=".2"/>
+  <!-- surface de l'eau et ondulations -->
+  <ellipse cx="1240" cy="262" rx="420" ry="86" fill="url(#eau)"/>
+  <g fill="none" stroke="#e8f6ff" stroke-width="3">
+    <ellipse cx="1240" cy="244" rx="54" ry="11" opacity=".95"/>
+    <ellipse cx="1240" cy="246" rx="110" ry="22" opacity=".7"/>
+    <ellipse cx="1240" cy="250" rx="180" ry="36" opacity=".5"/>
+    <ellipse cx="1240" cy="254" rx="262" ry="52" opacity=".32"/>
+    <ellipse cx="1240" cy="258" rx="350" ry="68" opacity=".18"/>
+  </g>
+  <!-- gouttes -->
+  <path d="M1240 70 C1262 106 1274 126 1274 146 A34 34 0 0 1 1206 146 C1206 126 1218 106 1240 70 Z" fill="url(#goutte)"/>
+  <path d="M1224 128 C1222 140 1224 152 1232 160" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <path d="M1240 190 C1248 202 1252 208 1252 214 A12 12 0 0 1 1228 214 C1228 208 1232 202 1240 190 Z" fill="url(#goutte)"/>
+  <path d="M1240 20 C1246 30 1249 35 1249 40 A9 9 0 0 1 1231 40 C1231 35 1234 30 1240 20 Z" fill="url(#goutte)" opacity=".9"/>
+  <!-- feuilles -->
+  <g>
+    <path d="M1600 0 L1600 190 C1520 170 1450 110 1440 0 Z" fill="url(#feuille)"/>
+    <path d="M1600 12 C1540 60 1490 100 1466 150" fill="none" stroke="#e9f9cf" stroke-width="3" opacity=".6"/>
+    <path d="M1560 0 C1540 40 1470 80 1380 96 C1400 50 1450 12 1520 0 Z" fill="#5fb347" opacity=".95"/>
+    <path d="M1540 8 C1500 40 1450 66 1400 88" fill="none" stroke="#dff5bf" stroke-width="2.5" opacity=".6"/>
+    <path d="M1330 0 C1340 36 1380 60 1430 64 C1432 30 1400 6 1360 0 Z" fill="#7cc653" opacity=".9"/>
+  </g>
+</svg>

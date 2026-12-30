@@ -8,26 +8,25 @@
 </head>
 <body>
 <?php
-$u = Auth::user(); $cc = $_GET['c'] ?? 'dashboard'; $admin = Auth::estAdmin();
-$att = (int)($GLOBALS['nb_attente'] ?? 0);
+$u = Auth::user(); $cc = $_GET['c'] ?? 'evenement'; $admin = Auth::estAdmin();
+$att = (int)($GLOBALS['nb_attente'] ?? 0); $aa = $_GET['a'] ?? 'index';
 ?>
 <aside class="sidebar">
   <div class="brand">NOVA<small>VILLE &amp; EAU</small></div>
   <span class="pill"><?= $admin ? 'CONSOLE ADMIN' : 'ESPACE PLOMBIER' ?></span>
   <nav>
-    <p class="nav-title">PILOTAGE</p>
-    <a href="admin.php" class="<?= $cc === 'dashboard' ? 'active' : '' ?>"><?= icone('tableau') ?> Tableau de bord</a>
     <p class="nav-title">GESTION</p>
-    <a href="admin.php?c=evenement" class="<?= $cc === 'evenement' && ($_GET['statut'] ?? '') !== 'en_attente' ? 'active' : '' ?>"><?= icone('calendrier') ?> Événements</a>
+    <a href="admin.php?c=evenement" class="<?= $cc === 'evenement' && $aa !== 'calendrier' && ($_GET['statut'] ?? '') !== 'en_attente' ? 'active' : '' ?>"><?= icone('calendrier') ?> Événements</a>
+    <a href="admin.php?c=evenement&a=calendrier" class="<?= $cc === 'evenement' && $aa === 'calendrier' ? 'active' : '' ?>"><?= icone('agenda') ?> Calendrier</a>
     <a href="admin.php?c=ressource" class="<?= $cc === 'ressource' ? 'active' : '' ?>"><?= icone('ressources') ?> <?= $admin ? 'Gestion des ressources' : 'Ressources' ?></a>
     <?php if ($admin): ?><a href="admin.php?c=participation" class="<?= $cc === 'participation' ? 'active' : '' ?>"><?= icone('participants') ?> Participants</a><?php endif; ?>
   </nav>
 </aside>
 <div class="main">
   <header class="topbar">
-    <div class="crumb">Administration / <b><?= e($titre ?? '') ?></b></div>
+    <div class="crumb">Administration <?= icone('chevron') ?> <b><?= e($titre ?? '') ?></b></div>
     <div class="topright">
-      <span class="date"><?= e(date_fr()) ?></span>
+      <span class="date"><?= icone('calendrier') ?> <?= e(date_fr()) ?></span>
       <div class="user"><span class="avatar"><?= e(initiales($u['prenom'], $u['nom'])) ?></span>
         <div><b><?= e($u['prenom'] . ' ' . $u['nom']) ?></b><small class="role"><?= $admin ? 'Administrateur' : 'Plombier' ?></small></div></div>
     </div>

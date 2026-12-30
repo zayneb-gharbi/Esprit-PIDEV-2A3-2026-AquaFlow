@@ -15,7 +15,7 @@
     selected: function (v) { return (v !== '' && v !== '0') || 'Faites un choix.'; },
     after: function (v, a, form) {
       var o = form.elements[a[0]];
-      return !v || !o || !o.value || new Date(v) >= new Date(o.value) || 'La date de fin doit être postérieure au début.';
+      return !v || !o || !o.value || new Date(v) > new Date(o.value) || 'La date de fin doit être postérieure au début.';
     }
   };
 

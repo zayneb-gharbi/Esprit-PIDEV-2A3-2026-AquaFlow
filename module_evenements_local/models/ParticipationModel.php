@@ -1,7 +1,9 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
 
-class ParticipationC
+require_once __DIR__ . '/../xlsx.php';
+
+class ParticipationModel
 {
     private PDO $db;
     public function __construct() { $this->db = Database::pdo(); }
@@ -32,9 +34,19 @@ class ParticipationC
 
     public function inscriptionDe(int $userId, int $evenementId): ?array
     {
-        $st = $this->db->prepare('SELECT * FROM participation WHERE utilisateur_id = ? AND evenement_id = ?');
+        $st = $this->db->prepare('SELECT *, (date_inscription >= NOW() - INTERVAL 24 HOUR) AS annulable
+                                  FROM participation WHERE utilisateur_id = ? AND evenement_id = ?');
         $st->execute([$userId, $evenementId]);
         return $st->fetch() ?: null;
+    }
+
+    /** Le citoyen annule sa propre inscription, seulement dans les 24 heures qui suivent */
+    public function annuler(int $userId, int $evenementId): bool
+    {
+        $st = $this->db->prepare('DELETE FROM participation
+                                  WHERE utilisateur_id = ? AND evenement_id = ? AND date_inscription >= NOW() - INTERVAL 24 HOUR');
+        $st->execute([$userId, $evenementId]);
+        return $st->rowCount() === 1;
     }
 
     public function totalPlaces(int $evenementId): int
@@ -97,18 +109,15 @@ class ParticipationC
         return [$champ => $msg];
     }
 
-    public function exporterCsv(int $evenementId): void
+    public function exporterExcel(int $evenementId): void
     {
-        $rows = $this->lister($evenementId);
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="participants' . ($evenementId ? "_evenement_$evenementId" : '') . '.csv"');
-        $out = fopen('php://output', 'w');
-        fwrite($out, "\xEF\xBB\xBF");
-        fputcsv($out, ['Événement', 'Nom', 'Prénom', 'E-mail', 'Téléphone', 'Personnes', 'Date inscription'], ';');
-        $safe = fn($v) => preg_match('/^[=+\-@]/', (string)$v) ? "'" . $v : $v; // anti injection de formules
-        foreach ($rows as $r)
-            fputcsv($out, [$safe($r['evenement_titre']), $safe($r['nom']), $safe($r['prenom']), $safe($r['email']),
-                           $safe($r['telephone']), $r['nb_personnes'], $r['date_inscription']], ';');
-        fclose($out);
+        $data = [['Événement', 'Nom', 'Prénom', 'E-mail', 'Téléphone', 'Personnes', 'Date inscription']];
+        foreach ($this->lister($evenementId) as $r)
+            $data[] = [$r['evenement_titre'], $r['nom'], $r['prenom'], $r['email'], $r['telephone'], (int)$r['nb_personnes'], $r['date_inscription']];
+        $xlsx = xlsx($data, [42, 18, 16, 28, 14, 12, 20]);
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="participants' . ($evenementId ? "_evenement_$evenementId" : '') . '.xlsx"');
+        header('Content-Length: ' . strlen($xlsx));
+        echo $xlsx;
     }
 }

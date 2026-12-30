@@ -5,21 +5,56 @@ class Evenement
     public const STATUTS = ['en_attente' => 'En attente de validation', 'planifie' => 'Planifié', 'en_cours' => 'En cours',
                             'termine' => 'Terminé', 'annule' => 'Annulé', 'rejete' => 'Rejeté'];
     /** Statuts qu'un administrateur peut choisir dans le formulaire */
-    public const STATUTS_ADMIN = ['planifie' => 'Planifié', 'en_cours' => 'En cours', 'termine' => 'Terminé', 'annule' => 'Annulé'];
+    public const STATUTS_ADMIN = ['planifie' => 'Planifié', 'termine' => 'Terminé', 'annule' => 'Annulé'];
     public const CATEGORIES = ['Sensibilisation', 'Maintenance', 'Conférence', 'Atelier', 'Nettoyage'];
+    /** Indice de préparation minimum (sur 100) pour approuver un événement */
+    public const SEUIL_PREPARATION = 60;
+    /** Ressource indispensable selon la catégorie de l'événement */
+    public const RESSOURCE_REQUISE = ['Sensibilisation' => 'communication', 'Maintenance' => 'vehicule',
+                                      'Conférence' => 'salle', 'Atelier' => 'materiel', 'Nettoyage' => 'personnel'];
 
     public function __construct(
-        public ?int $id = null,
-        public string $titre = '',
-        public string $description = '',
-        public string $lieu = '',
-        public string $date_debut = '',
-        public string $date_fin = '',
-        public int $capacite_max = 0,
-        public string $statut = 'planifie',
-        public string $categorie = 'Sensibilisation',
-        public ?int $createur_id = null
+        private ?int $id = null,
+        private string $titre = '',
+        private string $description = '',
+        private string $lieu = '',
+        private string $date_debut = '',
+        private string $date_fin = '',
+        private int $capacite_max = 0,
+        private string $statut = 'planifie',
+        private string $categorie = 'Sensibilisation',
+        private ?int $createur_id = null
     ) {}
+
+    public function getId(): ?int { return $this->id; }
+    public function setId(?int $id): void { $this->id = $id; }
+
+    public function getTitre(): string { return $this->titre; }
+    public function setTitre(string $titre): void { $this->titre = $titre; }
+
+    public function getDescription(): string { return $this->description; }
+    public function setDescription(string $description): void { $this->description = $description; }
+
+    public function getLieu(): string { return $this->lieu; }
+    public function setLieu(string $lieu): void { $this->lieu = $lieu; }
+
+    public function getDateDebut(): string { return $this->date_debut; }
+    public function setDateDebut(string $date_debut): void { $this->date_debut = $date_debut; }
+
+    public function getDateFin(): string { return $this->date_fin; }
+    public function setDateFin(string $date_fin): void { $this->date_fin = $date_fin; }
+
+    public function getCapaciteMax(): int { return $this->capacite_max; }
+    public function setCapaciteMax(int $capacite_max): void { $this->capacite_max = $capacite_max; }
+
+    public function getStatut(): string { return $this->statut; }
+    public function setStatut(string $statut): void { $this->statut = $statut; }
+
+    public function getCategorie(): string { return $this->categorie; }
+    public function setCategorie(string $categorie): void { $this->categorie = $categorie; }
+
+    public function getCreateurId(): ?int { return $this->createur_id; }
+    public function setCreateurId(?int $createur_id): void { $this->createur_id = $createur_id; }
 
     public static function fromPost(array $p): self
     {

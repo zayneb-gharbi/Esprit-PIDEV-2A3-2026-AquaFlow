@@ -1,20 +1,20 @@
 <?php
 require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../models/RessourceEvenement.php';
-require_once __DIR__ . '/Auth.php';
+require_once __DIR__ . '/RessourceEvenement.php';
+require_once __DIR__ . '/../controllers/Auth.php';
 
-class RessourceEvenementC
+class RessourceEvenementModel
 {
     private PDO $db;
     public function __construct() { $this->db = Database::pdo(); }
 
-    /** Permission vérifiée côté serveur : seules les écritures (ajout, modification, suppression) sont réservées à l'administrateur */
-    private function exigerAdmin(): void
+    /** Écriture autorisée : administrateur, ou citoyen sur sa propre proposition en attente */
+    private function autoriser(int $evenementId): void
     {
-        if (!Auth::estAdmin()) {
-            http_response_code(403);
-            exit('Action réservée à l\'administrateur.');
-        }
+        if (Auth::estAdmin()) return;
+        $st = $this->db->prepare("SELECT COUNT(*) FROM evenement WHERE id = ? AND createur_id = ? AND statut = 'en_attente'");
+        $st->execute([$evenementId, Auth::id()]);
+        if (!$st->fetchColumn()) { http_response_code(403); exit('Action non autorisée.'); }
     }
 
     /**
@@ -48,21 +48,22 @@ class RessourceEvenementC
 
     public function ajouter(RessourceEvenement $r): void
     {
-        $this->exigerAdmin();
+        $this->autoriser($r->getEvenementId());
         $st = $this->db->prepare('INSERT INTO ressource_evenement (evenement_id,nom,type,quantite,cout_unitaire,statut) VALUES (?,?,?,?,?,?)');
-        $st->execute([$r->evenement_id, $r->nom, $r->type, $r->quantite, $r->cout_unitaire, $r->statut]);
+        $st->execute([$r->getEvenementId(), $r->getNom(), $r->getType(), $r->getQuantite(), $r->getCoutUnitaire(), $r->getStatut()]);
     }
 
     public function modifier(RessourceEvenement $r): void
     {
-        $this->exigerAdmin();
+        $this->autoriser((int)($this->trouver((int)$r->getId())['evenement_id'] ?? 0));
+        $this->autoriser($r->getEvenementId());
         $st = $this->db->prepare('UPDATE ressource_evenement SET evenement_id=?,nom=?,type=?,quantite=?,cout_unitaire=?,statut=? WHERE id=?');
-        $st->execute([$r->evenement_id, $r->nom, $r->type, $r->quantite, $r->cout_unitaire, $r->statut, $r->id]);
+        $st->execute([$r->getEvenementId(), $r->getNom(), $r->getType(), $r->getQuantite(), $r->getCoutUnitaire(), $r->getStatut(), $r->getId()]);
     }
 
     public function supprimer(int $id): void
     {
-        $this->exigerAdmin();
+        $this->autoriser((int)($this->trouver($id)['evenement_id'] ?? 0));
         $this->db->prepare('DELETE FROM ressource_evenement WHERE id = ?')->execute([$id]);
     }
 
@@ -77,7 +78,7 @@ class RessourceEvenementC
     {
         $err = [];
         $st = $this->db->prepare('SELECT statut, capacite_max, date_debut, date_fin FROM evenement WHERE id=?');
-        $st->execute([$r->evenement_id]);
+        $st->execute([$r->getEvenementId()]);
         $ev = $st->fetch();
         if (!$ev) return ['evenement_id' => 'Événement introuvable.'];
 
@@ -85,15 +86,15 @@ class RessourceEvenementC
             $err['evenement_id'] = 'Impossible de gérer des ressources pour un événement terminé, annulé ou rejeté.';
 
         $st = $this->db->prepare('SELECT COUNT(*) FROM ressource_evenement WHERE evenement_id=? AND nom=? AND id<>?');
-        $st->execute([$r->evenement_id, $r->nom, (int)$r->id]);
+        $st->execute([$r->getEvenementId(), $r->getNom(), (int)$r->getId()]);
         if ((int)$st->fetchColumn() > 0) $err['nom'] = 'Cette ressource existe déjà pour cet événement.';
 
-        if ($r->type === 'salle' && $r->quantite !== 1) $err['quantite'] = 'Une salle a une quantité de 1.';
+        if ($r->getType() === 'salle' && $r->getQuantite() !== 1) $err['quantite'] = 'Une salle a une quantité de 1.';
 
-        if ($r->type === 'personnel') {
+        if ($r->getType() === 'personnel') {
             $st = $this->db->prepare("SELECT COALESCE(SUM(quantite),0) FROM ressource_evenement WHERE evenement_id=? AND type='personnel' AND id<>?");
-            $st->execute([$r->evenement_id, (int)$r->id]);
-            if ((int)$st->fetchColumn() + $r->quantite > (int)$ev['capacite_max'])
+            $st->execute([$r->getEvenementId(), (int)$r->getId()]);
+            if ((int)$st->fetchColumn() + $r->getQuantite() > (int)$ev['capacite_max'])
                 $err['quantite'] = 'Le personnel total dépasse la capacité de l\'événement (' . $ev['capacite_max'] . ').';
         }
         return $err;
