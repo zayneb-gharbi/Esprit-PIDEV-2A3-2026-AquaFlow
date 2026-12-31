@@ -1,0 +1,78 @@
+/*
+ * sidenav.css — menu lateral groupe (icones, rubriques) pour les espaces citoyen / plombier.
+ * Meme rendu que la console admin, mais prefixe par body.has-sidenav : n'affecte que les pages
+ * dont le <body> porte cette classe (frontend/partials/head.php).
+ */
+body.has-sidenav { --sidebar-w: 248px; }
+
+body.has-sidenav .topbar {
+    padding: 22px 14px 18px;
+    background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 60%, #08457A 100%);
+    border-right: 1px solid rgba(255,255,255,.06);
+    overflow-y: auto;
+}
+body.has-sidenav .topbar .brand-link { margin: 0 0 12px; }
+body.has-sidenav .console-tag {
+    align-self: flex-start;
+    margin: 0 8px 18px;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: rgba(110,221,211,.14);
+    border: 1px solid rgba(110,221,211,.35);
+    color: var(--teal-300);
+    font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+}
+body.has-sidenav .topbar nav { gap: 2px; flex: 1; }
+body.has-sidenav .nav-group {
+    margin: 16px 10px 6px;
+    color: #6F9AC2;
+    font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+}
+body.has-sidenav .nav-group:first-child { margin-top: 4px; }
+body.has-sidenav .topbar nav a {
+    height: 38px;
+    gap: 11px;
+    padding: 0 12px;
+    font-size: 13.5px;
+    color: #D6E6F5;
+}
+body.has-sidenav .topbar nav a .nav-ico { width: 18px; height: 18px; flex: 0 0 18px; opacity: .8; }
+body.has-sidenav .topbar nav a:hover { background: rgba(255,255,255,.07); color: #fff; }
+body.has-sidenav .topbar nav a:hover .nav-ico { opacity: 1; }
+body.has-sidenav .topbar nav a.active { color: #fff; }
+body.has-sidenav .topbar nav a.active .nav-ico { opacity: 1; color: var(--teal-300); }
+body.has-sidenav .topbar nav a[href*="logout"] { margin-top: 18px; color: #B9D3EA; }
+
+/* tablette : on ne garde que les icones */
+@media (max-width: 1024px) {
+    body.has-sidenav { --sidebar-w: 72px; }
+    body.has-sidenav .console-tag,
+    body.has-sidenav .nav-group,
+    body.has-sidenav .topbar nav a span { display: none; }
+    body.has-sidenav .topbar nav a { justify-content: center; padding: 0; }
+}
+/* mobile : menu horizontal en haut de page */
+@media (max-width: 768px) {
+    body.has-sidenav .nav-group, body.has-sidenav .console-tag { display: none; }
+    body.has-sidenav .topbar nav a span { display: inline; }
+    body.has-sidenav .topbar nav a { padding: 0 10px; }
+    body.has-sidenav .topbar nav a .nav-ico { display: none; }
+}
+
+/* AquaFlow brand logo shared by frontend and backend navigation. */
+.aqua-brand-logo { width: 38px; height: 38px; object-fit: contain; flex: 0 0 38px; display: block; }
+.aqua-brand { display: inline-flex; align-items: center; gap: 10px; }
+.aqua-brand span, .brand-link > span:last-child { display: flex; flex-direction: column; line-height: 1.15; }
+.aqua-brand small, .brand-link small { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; opacity: .78; letter-spacing: .02em; }
+
+
+/* AquaFlow sidebar branding and discreet navigation scrolling */
+.topbar .brand-link { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:800; letter-spacing:-.45px; }
+.topbar .brand-link .aqua-brand-logo { width:36px; height:36px; flex:0 0 36px; object-fit:contain; }
+.topbar .brand-link > span:last-child { display:block; color:#fff; line-height:1.1; }
+.topbar .brand-link small { display:none!important; }
+.sidebar-nav-wrapper, .sidebar-nav-wrapper .sidebar-nav { scrollbar-width:none; -ms-overflow-style:none; }
+.sidebar-nav-wrapper::-webkit-scrollbar, .sidebar-nav-wrapper .sidebar-nav::-webkit-scrollbar { width:0; height:0; display:none; }
+.sidebar-nav-wrapper { overflow-y:auto; overscroll-behavior:contain; }
+.sidebar-nav-wrapper .sidebar-nav { min-height:0; }
+@media(max-width:768px) { .topbar .brand-link { font-size:20px; } }

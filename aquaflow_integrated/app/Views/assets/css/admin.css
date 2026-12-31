@@ -1,0 +1,339 @@
+/*
+ * admin.css — console d'administration Aqua Flow (NOVA).
+ *
+ * Charge UNIQUEMENT par app/Views/backend/partials/head.php, apres nova.css.
+ * Tout est prefixe par body.admin-console : aucune regle ne peut toucher les
+ * espaces citoyen / plombier (qui utilisent frontend/partials/head.php).
+ * Memes tokens de couleur que nova.css (aucune nouvelle couleur de marque).
+ */
+
+body.admin-console {
+    --sidebar-w: 248px;
+    --adm-max: 1320px;
+    --adm-line: #E3EDF4;
+    --adm-soft: #F7FAFD;
+    background: #F1F6FA;
+}
+
+/* ============ Sidebar : navigation groupee ============ */
+body.admin-console .topbar {
+    padding: 22px 14px 18px;
+    background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 60%, #08457A 100%);
+    border-right: 1px solid rgba(255,255,255,.06);
+    overflow-y: auto;
+}
+body.admin-console .topbar .brand-link { margin: 0 0 12px; }
+body.admin-console .console-tag {
+    align-self: flex-start;
+    margin: 0 8px 18px;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: rgba(110,221,211,.14);
+    border: 1px solid rgba(110,221,211,.35);
+    color: var(--teal-300);
+    font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+}
+body.admin-console .topbar nav { gap: 2px; flex: 1; }
+body.admin-console .nav-group {
+    margin: 16px 10px 6px;
+    color: #6F9AC2;
+    font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+}
+body.admin-console .nav-group:first-child { margin-top: 4px; }
+body.admin-console .topbar nav a {
+    height: 38px;
+    gap: 11px;
+    padding: 0 12px;
+    font-size: 13.5px;
+    color: #D6E6F5;
+}
+body.admin-console .topbar nav a .nav-ico { width: 18px; height: 18px; flex: 0 0 18px; opacity: .8; }
+body.admin-console .topbar nav a:hover { background: rgba(255,255,255,.07); color: #fff; }
+body.admin-console .topbar nav a:hover .nav-ico { opacity: 1; }
+body.admin-console .topbar nav a.active { color: #fff; }
+body.admin-console .topbar nav a.active .nav-ico { opacity: 1; color: var(--teal-300); }
+body.admin-console .topbar nav a[href*="logout"] {
+    margin-top: 18px;
+    padding-top: 0;
+    color: #B9D3EA;
+    border-top: 0;
+}
+body.admin-console .nav-count {
+    margin-left: auto;
+    min-width: 20px; height: 20px; padding: 0 6px;
+    display: inline-grid; place-items: center;
+    border-radius: var(--r-pill);
+    background: #F0AD52; color: #3d2600;
+    font-style: normal; font-size: 11px; font-weight: 800;
+}
+
+/* ============ Barre du haut ============ */
+body.admin-console .page-main { padding-top: 0; background: transparent; }
+body.admin-console .admin-topbar {
+    position: sticky; top: 0; z-index: 20;
+    max-width: none;
+    height: 62px;
+    margin: 0 calc(-1 * var(--content-pad)) 26px;
+    padding: 0 var(--content-pad);
+    justify-content: space-between;
+    background: rgba(255,255,255,.92);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--adm-line);
+}
+body.admin-console .admin-crumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-500); }
+body.admin-console .admin-crumb strong { color: var(--ink-900); font-weight: 800; }
+body.admin-console .crumb-sep { color: var(--ink-400); }
+body.admin-console .admin-topbar-right { display: flex; align-items: center; gap: 16px; }
+body.admin-console .admin-date { color: var(--ink-500); font-size: 12.5px; text-transform: capitalize; }
+body.admin-console .admin-bell {
+    position: relative; width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border: 1px solid var(--adm-line); border-radius: var(--r-md);
+    background: #fff; color: var(--ink-700);
+    transition: border-color .15s, color .15s;
+}
+body.admin-console .admin-bell:hover { border-color: var(--teal-500); color: var(--teal-700); }
+body.admin-console .admin-bell svg { width: 18px; height: 18px; }
+body.admin-console .admin-bell em {
+    position: absolute; top: -6px; right: -6px;
+    min-width: 18px; height: 18px; padding: 0 5px;
+    display: grid; place-items: center;
+    border-radius: var(--r-pill);
+    background: var(--danger); color: #fff;
+    font-style: normal; font-size: 10.5px; font-weight: 800;
+    border: 2px solid #fff;
+}
+body.admin-console .admin-user { display: flex; align-items: center; gap: 10px; padding-left: 16px; border-left: 1px solid var(--adm-line); }
+body.admin-console .admin-user-text { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+body.admin-console .admin-user-text .badge { padding: 2px 8px; font-size: 10px; line-height: 13px; }
+body.admin-console .admin-avatar {
+    width: 36px; height: 36px; flex: 0 0 36px;
+    display: grid; place-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--navy-900), var(--teal-500));
+    color: #fff; font-size: 12.5px; font-weight: 800; letter-spacing: .03em;
+}
+body.admin-console .adm-avatar {
+    width: 32px; height: 32px; flex: 0 0 32px;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    background: var(--teal-100); color: var(--teal-700);
+    font-size: 11.5px; font-weight: 800;
+}
+
+/* ============ Conteneurs de page ============ */
+body.admin-console .adm-page,
+body.admin-console .stats-page { max-width: var(--adm-max); margin: 0 auto; }
+body.admin-console .card,
+body.admin-console .card.adm-card { max-width: var(--adm-max); border-radius: 14px; }
+body.admin-console .adm-card { padding: 22px 24px; }
+
+body.admin-console .adm-pagehead {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin: 0 0 20px;
+}
+body.admin-console .adm-pagehead h1 { margin: 4px 0 4px; font-size: 24px; letter-spacing: -.03em; }
+body.admin-console .adm-pagehead p { margin: 0; color: var(--ink-500); font-size: 13px; }
+body.admin-console .adm-eyebrow,
+body.admin-console .stats-eyebrow {
+    display: block; color: var(--teal-700);
+    font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+}
+body.admin-console .adm-link { color: var(--teal-700); font-size: 12.5px; font-weight: 700; }
+body.admin-console .adm-link:hover { text-decoration: underline; }
+
+/* ============ Dashboard : KPI + panneaux ============ */
+body.admin-console .adm-kpis {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px;
+}
+body.admin-console .adm-kpi {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px;
+    background: #fff; border: 1px solid var(--adm-line); border-radius: 14px;
+    box-shadow: var(--shadow-card);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+body.admin-console .adm-kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-pop); }
+body.admin-console .adm-kpi p { margin: 0; color: var(--ink-500); font-size: 12px; font-weight: 600; white-space: nowrap; }
+body.admin-console .adm-kpi h2 { margin: 2px 0 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+body.admin-console .adm-kpi-ico { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 12px; }
+body.admin-console .adm-kpi-ico svg { width: 20px; height: 20px; }
+body.admin-console .tone-navy   { background: #E4EEF8; color: var(--navy-800); }
+body.admin-console .tone-teal   { background: var(--teal-100); color: var(--teal-700); }
+body.admin-console .tone-blue   { background: var(--st-progress-bg); color: var(--st-progress-fg); }
+body.admin-console .tone-green  { background: var(--st-done-bg); color: var(--st-done-fg); }
+body.admin-console .tone-orange { background: var(--st-todo-bg); color: var(--st-todo-fg); }
+body.admin-console .tone-gray   { background: var(--st-neutral-bg); color: var(--st-neutral-fg); }
+
+body.admin-console .adm-grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+body.admin-console .adm-panel {
+    padding: 20px 22px; min-width: 0;
+    background: #fff; border: 1px solid var(--adm-line); border-radius: 14px; box-shadow: var(--shadow-card);
+}
+body.admin-console .adm-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+body.admin-console .adm-panel-head h2 { margin: 3px 0 0; font-size: 17px; letter-spacing: -.02em; }
+body.admin-console .adm-health { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+body.admin-console .adm-health-bars { flex: 1; min-width: 220px; display: grid; gap: 13px; }
+body.admin-console .adm-bar-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-700); font-weight: 600; margin-bottom: 6px; }
+body.admin-console .adm-bar-top strong { color: var(--ink-900); font-variant-numeric: tabular-nums; }
+body.admin-console .adm-bar-track { height: 8px; border-radius: 20px; background: #EDF3F7; overflow: hidden; }
+body.admin-console .adm-bar-track span { display: block; height: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--teal-500), #73D8CE); }
+body.admin-console .adm-bar-track.blue span { background: linear-gradient(90deg, #5798D1, #8BBDE5); }
+body.admin-console .adm-bar-track.orange span { background: linear-gradient(90deg, #E8962F, #F5C27E); }
+body.admin-console .adm-bar-track.gray span { background: linear-gradient(90deg, #A9BCCB, #CBD6DF); }
+
+body.admin-console .adm-todo {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; border-radius: 12px; border: 1px solid transparent;
+}
+body.admin-console .adm-todo.is-pending { background: var(--st-pending-bg); border-color: rgba(178,106,0,.25); }
+body.admin-console .adm-todo.is-clear { background: var(--teal-50); border-color: rgba(20,184,166,.25); }
+body.admin-console .adm-todo-num { font-size: 32px; font-weight: 800; letter-spacing: -.04em; color: var(--ink-900); min-width: 38px; text-align: center; }
+body.admin-console .adm-todo div { flex: 1; min-width: 0; }
+body.admin-console .adm-todo strong { display: block; color: var(--ink-900); font-size: 13.5px; }
+body.admin-console .adm-todo small { color: var(--ink-500); font-size: 12px; }
+body.admin-console .adm-todo .btn { height: 36px; padding: 0 16px; }
+body.admin-console .adm-sub { margin: 20px 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-400); }
+body.admin-console .adm-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+body.admin-console .adm-shortcuts a {
+    display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+    border: 1px solid var(--adm-line); border-radius: 11px; background: var(--adm-soft);
+    transition: border-color .15s, background .15s;
+}
+body.admin-console .adm-shortcuts a:hover { border-color: var(--teal-500); background: var(--teal-50); }
+body.admin-console .adm-shortcuts b { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border-radius: 9px; background: var(--teal-100); color: var(--teal-700); font-size: 12px; font-weight: 800; }
+body.admin-console .adm-shortcuts span { display: flex; flex-direction: column; color: var(--ink-900); font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+body.admin-console .adm-shortcuts small { color: var(--ink-500); font-size: 11px; font-weight: 500; }
+
+/* ============ Statistiques : memes composants, plus denses ============ */
+body.admin-console .stats-hero { display: none; }
+body.admin-console .stats-overview .stat-card { padding: 18px 20px; border-radius: 14px; }
+body.admin-console .stats-panel { border-radius: 14px; }
+
+/* ============ Listes (citoyens / plombiers / approbations / historique) ============ */
+body.admin-console .adm-toolbar {
+    align-items: center; justify-content: space-between; flex-wrap: nowrap;
+    margin: 0 0 14px; padding: 12px; border: 1px solid var(--adm-line); border-radius: 12px; background: var(--adm-soft);
+}
+body.admin-console .adm-search { position: relative; flex: 1; max-width: 380px; }
+body.admin-console .adm-search svg { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--ink-400); pointer-events: none; }
+body.admin-console .adm-search input { width: 100%; height: 38px; padding: 0 14px 0 36px; background: #fff; box-sizing: border-box; }
+body.admin-console .adm-toolbar .btn { height: 38px; }
+
+body.admin-console .table-wrap { overflow-x: auto; border: 1px solid var(--adm-line); border-radius: 12px; }
+body.admin-console table.adm-table, body.admin-console table.list { width: 100%; border-collapse: separate; border-spacing: 0; }
+body.admin-console table.adm-table th {
+    padding: 11px 14px; text-align: left; white-space: nowrap;
+    background: var(--adm-soft); border-bottom: 1px solid var(--adm-line);
+}
+body.admin-console table.adm-table td { padding: 11px 14px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+body.admin-console table.adm-table tbody tr:last-child td,
+body.admin-console table.adm-table tr:last-child td { border-bottom: 0; }
+body.admin-console table.adm-table tbody tr:hover td,
+body.admin-console table.adm-table tr:hover td { background: #F5FAFD; }
+body.admin-console .adm-muted { color: var(--ink-500); }
+body.admin-console .adm-person { display: flex; align-items: center; gap: 11px; }
+body.admin-console .adm-person-name { color: var(--ink-900); font-weight: 700; font-size: 13px; text-transform: capitalize; }
+body.admin-console .adm-dot::before { content: ""; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: currentColor; }
+body.admin-console .actions { display: flex; gap: 8px; align-items: center; }
+body.admin-console table.adm-table .btn,
+body.admin-console table.adm-table .btn-outline-danger,
+body.admin-console table.adm-table .btn-outline-teal,
+body.admin-console table.adm-table .btn-approve,
+body.admin-console table.adm-table .btn-reject { height: 32px; padding: 0 13px; font-size: 12.5px; border-radius: 9px; box-shadow: none; }
+body.admin-console table.adm-table .btn { background: var(--teal-50); color: var(--teal-700); border: 1px solid rgba(20,184,166,.4); }
+body.admin-console table.adm-table .btn:hover { background: var(--teal-500); color: var(--on-teal); }
+
+body.admin-console .adm-counter { padding: 7px 14px; border-radius: var(--r-pill); font-size: 12px; font-weight: 800; }
+body.admin-console .adm-counter.is-pending { background: var(--st-pending-bg); color: var(--st-pending-fg); }
+body.admin-console .adm-counter.is-clear { background: var(--st-done-bg); color: var(--st-done-fg); }
+body.admin-console .adm-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 44px 16px; text-align: center; border: 1px dashed var(--adm-line); border-radius: 12px; background: var(--adm-soft); color: var(--ink-500); }
+body.admin-console .adm-empty b { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--st-done-bg); color: var(--st-done-fg); font-size: 20px; margin-bottom: 6px; }
+body.admin-console .adm-empty strong { color: var(--ink-900); font-size: 15px; }
+
+/* historique global */
+body.admin-console .adm-mini-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+body.admin-console .adm-mini-kpis .stat-card { padding: 14px 18px; border-radius: 12px; box-shadow: none; background: var(--adm-soft); }
+body.admin-console .adm-mini-kpis .stat-card h2 { font-size: 26px; letter-spacing: -.03em; }
+body.admin-console .filters {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin: 0 0 12px; padding: 12px; border: 1px solid var(--adm-line); border-radius: 12px; background: var(--adm-soft);
+}
+body.admin-console .filters input, body.admin-console .filters select { height: 38px; padding: 0 12px; font-family: inherit; font-size: 13px; }
+body.admin-console .filters label { display: flex; align-items: center; gap: 8px; color: var(--ink-500); font-size: 12.5px; }
+body.admin-console .filters .btn, body.admin-console .filters .btn-light { height: 38px; }
+body.admin-console .adm-resultcount { margin: 4px 2px 10px; font-size: 12.5px; }
+body.admin-console .adm-role { display: inline-flex; padding: 3px 10px; border-radius: var(--r-pill); font-size: 11px; font-weight: 700; background: var(--st-neutral-bg); color: var(--st-neutral-fg); }
+body.admin-console .adm-role.role-A { background: #E4EEF8; color: var(--navy-800); }
+body.admin-console .adm-role.role-C { background: var(--teal-100); color: var(--teal-700); }
+body.admin-console .adm-role.role-P { background: var(--st-progress-bg); color: var(--st-progress-fg); }
+body.admin-console .adm-action { color: var(--ink-900); font-weight: 600; }
+body.admin-console .pagination { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+body.admin-console .pagination a { min-width: 34px; height: 34px; display: grid; place-items: center; padding: 0 8px; border: 1px solid var(--adm-line); background: #fff; font-weight: 700; font-size: 12.5px; }
+body.admin-console .pagination a:hover { border-color: var(--teal-500); }
+body.admin-console .pagination a.active { border-color: var(--teal-500); }
+
+/* ============ Details d'un compte ============ */
+body.admin-console .details-page { padding: 0 0 20px; }
+body.admin-console .details-card { max-width: 1000px; margin: 0 auto; padding: 28px; background: #fff; border: 1px solid var(--adm-line); border-radius: 14px; box-shadow: var(--shadow-card); }
+body.admin-console .details-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; padding-bottom: 22px; border-bottom: 1px solid var(--border-soft); }
+body.admin-console .details-user { display: flex; align-items: center; gap: 16px; }
+body.admin-console .details-avatar { width: 60px; height: 60px; flex: 0 0 60px; display: grid; place-items: center; border-radius: 16px; background: linear-gradient(135deg, var(--navy-900), var(--teal-500)); color: #fff; font-size: 20px; font-weight: 800; }
+body.admin-console .details-header h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.03em; text-transform: capitalize; }
+body.admin-console .details-header p { margin: 0; color: var(--ink-500); font-size: 13px; }
+body.admin-console .details-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+body.admin-console .details-badge { padding: 6px 13px; border-radius: var(--r-pill); font-size: 12px; font-weight: 700; background: var(--st-done-bg); color: var(--st-done-fg); }
+body.admin-console .details-badge.inactive { background: var(--st-todo-bg); color: var(--st-todo-fg); }
+body.admin-console .details-section-title { margin: 24px 0 14px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-400); }
+body.admin-console .details-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+body.admin-console .details-item { padding: 14px 16px; min-width: 0; background: var(--adm-soft); border: 1px solid var(--border-soft); border-radius: 12px; }
+body.admin-console .details-label { display: block; margin-bottom: 6px; color: var(--ink-400); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+body.admin-console .details-value { display: block; color: var(--ink-900); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+body.admin-console .details-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-soft); }
+body.admin-console .details-footer p { margin: 0; color: var(--ink-400); font-size: 12.5px; }
+body.admin-console .details-back { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 18px; border-radius: var(--r-md); background: var(--navy-900); color: #fff !important; font-size: 13px; font-weight: 700; }
+body.admin-console .details-back:hover { background: var(--navy-700); }
+
+/* ============ Pages partagees vues par l'admin (profil, historique perso...) ============ */
+body.admin-console .card.narrow.profile-card { margin-top: 0; border-radius: 14px; }
+body.admin-console .profile-secondary { max-width: 900px; }
+
+/* ============ Responsive ============ */
+@media (max-width: 1280px) { body.admin-console .adm-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) {
+    body.admin-console .adm-grid-2 { grid-template-columns: 1fr; }
+    body.admin-console .details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.admin-console .admin-date { display: none; }
+}
+@media (max-width: 720px) {
+    body.admin-console .adm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.admin-console .adm-mini-kpis, body.admin-console .adm-shortcuts, body.admin-console .details-grid { grid-template-columns: 1fr; }
+    body.admin-console .admin-user-text { display: none; }
+    body.admin-console .adm-toolbar { flex-direction: column; align-items: stretch; }
+    body.admin-console .adm-search { max-width: none; }
+}
+
+/* AquaFlow brand logo shared by frontend and backend navigation. */
+.aqua-brand-logo { width: 38px; height: 38px; object-fit: contain; flex: 0 0 38px; display: block; }
+.aqua-brand { display: inline-flex; align-items: center; gap: 10px; }
+.aqua-brand span, .brand-link > span:last-child { display: flex; flex-direction: column; line-height: 1.15; }
+.aqua-brand small, .brand-link small { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; opacity: .78; letter-spacing: .02em; }
+
+
+/* Stabilite visuelle de l'espace administrateur : pas d'effet de zoom au survol/chargement. */
+body.admin-console .stat-card,
+body.admin-console .stat-card:hover,
+body.admin-console .adm-kpi,
+body.admin-console .adm-kpi:hover,
+body.admin-console .overview-metric,
+body.admin-console .overview-panel,
+body.admin-console .quicklinks-grid > a {
+    animation: none !important;
+    transform: none !important;
+    transition-property: border-color, background-color, color, box-shadow !important;
+}
+body.admin-console .stat-card:hover,
+body.admin-console .adm-kpi:hover {
+    box-shadow: var(--shadow-card, 0 3px 12px rgba(15,45,65,.06)) !important;
+}
+body.admin-console .admin-content { min-width: 0; overflow-x: clip; }

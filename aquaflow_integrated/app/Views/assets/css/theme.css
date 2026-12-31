@@ -1,0 +1,109 @@
+/* Habillage commun : reprend le style du module Événements sur les autres pages.
+   Chargé uniquement hors des pages Événements. Change l'apparence, pas le fonctionnement. */
+
+/* --- bandeau de titre --- */
+body .page-main :is(.adm-pagehead,.overview-heading,.zn-module .page-head,.sg-module .sg-heading,.intervention-module .table-head,.admin-content>.heading,.bill-heading,.dashboard-hero,.profile-heading),
+body .page-main>.heading{
+  position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  border-radius:26px;padding:32px 36px;min-height:160px;margin:0 0 22px;border:0;
+  background:var(--art) right center/auto 100% no-repeat,linear-gradient(120deg,var(--g1),var(--g2));
+  box-shadow:var(--shadow-card),inset 0 0 0 1px rgba(255,255,255,.6);border-left:8px solid var(--ac)}
+body .page-main>.heading,body .page-main .admin-content>.heading{margin-top:18px}
+body .page-main :is(.adm-pagehead,.overview-heading,.page-head,.sg-heading,.intervention-module .table-head,.heading,.bill-heading,.dashboard-hero,.profile-heading) :is(h1,h2){
+  margin:4px 0 8px;font-size:28px;line-height:1.2;letter-spacing:-.5px;color:var(--navy-900);font-family:inherit}
+body .page-main :is(.adm-pagehead,.overview-heading,.page-head,.sg-heading,.heading,.bill-heading,.dashboard-hero,.profile-heading) p{color:var(--ink-700);margin:0;max-width:620px}
+body .page-main :is(.adm-eyebrow,.sg-eyebrow,.bill-eyebrow,.eyebrow,.profile-kicker){font-size:11px;letter-spacing:2px;font-weight:800;color:var(--ac);text-transform:uppercase}
+body .page-main .intervention-module .table-head input{max-width:280px;background:#fff}
+
+/* --- cartes, filtres, indicateurs --- */
+body .page-main :is(.card,.bill-card){border-radius:var(--r-lg);border:1px solid #fff;box-shadow:var(--shadow-card)}
+body .page-main :is(form.filters,.sg-filters,.bill-filters){background:#fff;border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow-card);padding:14px 16px;margin-bottom:22px}
+body .page-main :is(.sg-kpis>div,.bill-stats>div,.zn-module .kpi,.stat-card,.overview-metric){background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-card)}
+body .page-main :is(.sg-kpis strong,.bill-stats strong){color:var(--navy-900)}
+
+/* --- champs et boutons --- */
+body .page-main :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){border-radius:14px}
+body .page-main :is(.btn,.bill-button,.btn-light,.btn-outline-teal,.btn-outline-danger){border-radius:999px;font-weight:700}
+body .page-main :is(.sg-filters .btn[type=submit],.sg-filters button.btn,.bill-filters button.bill-button){
+  background:linear-gradient(135deg,#0f78c4,#0a3f7d);border:0;border-radius:16px;box-shadow:0 10px 22px rgba(10,63,125,.28);color:#fff}
+body .page-main .bill-button:not(.bill-secondary):not(.bill-danger){background:var(--teal-500)}
+
+/* --- tableaux --- */
+body .page-main table:not(.info) th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)}
+
+@media(max-width:700px){body .page-main :is(.adm-pagehead,.overview-heading,.page-head,.sg-heading,.intervention-module .table-head,.heading,.bill-heading,.dashboard-hero,.profile-heading){padding:22px;min-height:0}}
+@media print{body .page-main :is(.bill-heading){background:none;box-shadow:none;min-height:0;padding:0}}
+
+/* liens de retour lisibles sur le bandeau */
+body .page-main :is(.sg-heading,.adm-pagehead,.heading,.page-head) a.sg-textlink{position:relative;background:#fff;color:var(--navy-900);border-radius:999px;padding:10px 18px;text-decoration:none;box-shadow:var(--shadow-card)}
+
+/* pages sans en-tête dédié (historique personnel, modification du profil, mot de passe) */
+body .page-main>.card>h1:first-child,body .page-main .admin-content>.card>h1:first-child{
+  display:flex;align-items:flex-end;min-height:128px;border-radius:26px;padding:28px 32px;margin:0 0 14px;font-size:28px;color:var(--navy-900);
+  background:var(--art) right center/auto 100% no-repeat,linear-gradient(120deg,var(--g1),var(--g2));
+  box-shadow:var(--shadow-card);border-left:8px solid var(--ac)}
+
+/* ===== Couleur et dessin propres à chaque module ===== */
+body{--ac:#3457a6;--g1:#eef3ff;--g2:#c9d8fb;--art:url(../images/theme/comptes.svg)}
+body[data-page*="signalement"]{--ac:#d3541f;--g1:#fff3ea;--g2:#ffd3b5;--art:url(../images/theme/signalement.svg)}
+body[data-page^="intervention"],body[data-page^="rapport"]{--ac:#9a6b00;--g1:#fff9e3;--g2:#ffe49a;--art:url(../images/theme/intervention.svg)}
+body[data-page^="compteur"],body[data-page^="releve"]{--ac:#0b8576;--g1:#e6fbf6;--g2:#a9ebdd;--art:url(../images/theme/compteur.svg)}
+body[data-page^="facture"]{--ac:#5a4bd1;--g1:#f2f0ff;--g2:#d3ccfb;--art:url(../images/theme/facture.svg)}
+body[data-page*="zones"],body[data-page*="affectations"]{--ac:#23803f;--g1:#effbf0;--g2:#c4ecc8;--art:url(../images/theme/zone.svg)}
+body[data-page$="history"]{--ac:#4a5a7d;--g1:#f3f5fa;--g2:#d5dcec;--art:url(../images/theme/journal.svg)}
+body[data-page^="profile"],body[data-page^="change-password"],body[data-page="securite"]{--ac:#bd3a6c;--g1:#fff0f6;--g2:#ffd0e1;--art:url(../images/theme/profil.svg)}
+body .page-main table:not(.info) th{background:var(--g1)}
+body .page-main :is(.sg-kpis>div,.bill-stats>div,.zn-module .kpi,.stat-card){border-top:4px solid var(--ac)}
+
+/* ===== Accueil : style clair et doux (bulle bleue, cartes blanches, écriture à la main) ===== */
+@font-face{font-family:'AquaMain';src:url(../fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+body[data-page="dashboard"] .page-main .aq-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px 30px;align-items:center;
+  margin:0 0 28px;max-width:none;padding:40px 40px 30px;border-radius:30px;background:linear-gradient(180deg,#fff,#f7fbff);box-shadow:0 18px 44px rgba(20,90,160,.12)}
+.aq-hero::before{content:"";position:absolute;z-index:-1;right:-60px;bottom:-40px;width:56%;height:92%;background:linear-gradient(150deg,#e3f1ff,#cde6ff);border-radius:58% 42% 30% 70%/62% 55% 45% 38%}
+.aq-hero::after{content:"";position:absolute;z-index:-1;left:-70px;top:-90px;width:230px;height:200px;background:#eef6ff;border-radius:40% 60% 65% 35%/50% 45% 55% 50%}
+body[data-page="dashboard"] .page-main .aq-hero h1{margin:0 0 10px;font-size:clamp(28px,3.2vw,44px);line-height:1.15;letter-spacing:-1px;font-weight:800;color:var(--navy-900);text-transform:none}
+.aq-hero h1 span{color:#1477d4}
+body[data-page="dashboard"] .page-main .aq-hero p{margin:0 0 22px;font-size:15px;color:#4d6583;max-width:520px}
+.aq-mode summary,.aq-bouton{display:inline-block;list-style:none;cursor:pointer;padding:10px 24px;border-radius:999px;background:#e8f3ff;color:#0b62b8;font-weight:700;font-size:13px;text-decoration:none}
+.aq-mode summary::-webkit-details-marker{display:none}
+.aq-mode ol{margin:12px 0 0;padding:14px 20px 14px 38px;background:#fff;border:1px solid #e1edf9;border-radius:18px;max-width:460px;line-height:1.9;font-size:14px;color:var(--navy-900)}
+.aq-slogan{justify-self:center;display:flex;flex-direction:column;align-items:center;transform:rotate(-8deg);font-family:'AquaMain','Segoe Print',cursive;font-weight:700;font-size:clamp(40px,4.6vw,66px);line-height:.9;color:#0d3f7a}
+.aq-slogan span:nth-of-type(2){margin-left:54px}
+.aq-feuille{width:64px;height:64px;color:#2493e8;align-self:flex-end;margin:0 -14px -14px 0}
+.aq-trait{width:220px;height:22px;color:#2493e8;margin:4px 0 0 40px}
+.aq-atouts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border-radius:24px;box-shadow:0 12px 30px rgba(20,90,160,.11);padding:10px}
+.aq-atouts a{display:flex;align-items:center;gap:14px;padding:14px 18px;text-decoration:none;color:var(--navy-900);border-radius:18px}
+.aq-atouts a+a{border-left:1px solid #e8f1fb;border-radius:0 18px 18px 0}
+.aq-atouts a:hover{background:#f4f9ff}
+.aq-rond{flex:0 0 52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e3f1ff;color:#1477d4}
+.aq-rond svg{width:26px;height:26px}
+.aq-atouts strong{display:block;font-size:14px}
+.aq-atouts small{display:block;font-size:12px;color:#6b819c}
+
+body[data-page="dashboard"] .page-main .dashboard-card{background:none;border:0;box-shadow:none;padding:0;margin-top:0}
+body[data-page="dashboard"] .page-main .dashboard-section-title{font-size:17px;color:var(--navy-900);margin:24px 0 14px;border:0;text-transform:none;letter-spacing:0}
+body[data-page="dashboard"] .page-main .quick-grid{gap:18px}
+body[data-page="dashboard"] .page-main .quick-card{background:#fff;border:1px solid #eaf3fc;border-radius:24px;padding:22px 20px;box-shadow:0 10px 26px rgba(20,90,160,.09);transition:transform .2s,box-shadow .2s}
+body[data-page="dashboard"] .page-main .quick-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(20,90,160,.16)}
+body[data-page="dashboard"] .page-main .quick-num{width:56px;height:56px;min-width:56px;border-radius:50%;font-size:0;background:#e3f1ff center/28px no-repeat}
+body[data-page="dashboard"] .page-main .overview-metric{border:1px solid #eaf3fc;border-radius:24px;box-shadow:0 10px 26px rgba(20,90,160,.09)}
+body[data-page="dashboard"] .page-main .overview-metric .metric-icon{border-radius:50%}
+body[data-page="dashboard"] .page-main .overview-panel{border-radius:24px}
+body[data-page="dashboard"] .page-main .quick-card[href$="page=profile"] .quick-num{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231477d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
+body[data-page="dashboard"] .page-main .quick-card[href$="page=profile-edit"] .quick-num{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231477d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM14 6l4 4'/%3E%3C/svg%3E")}
+body[data-page="dashboard"] .page-main .quick-card[href$="page=personal-history"] .quick-num{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231477d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+body[data-page="dashboard"] .page-main .quick-card[href$="page=signalement-new"] .quick-num{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231477d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11zM12 11v6M9 14h6'/%3E%3C/svg%3E")}
+body[data-page="dashboard"] .page-main .quick-card[href$="page=signalements"] .quick-num{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231477d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 3h6v3H9zM8 11h8M8 15h6'/%3E%3C/svg%3E")}
+body[data-page="dashboard"] .page-main .quick-card[href$="page=signalement-history"] .quick-num{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231477d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-7L3 8M3 3v5h5M12 8v5l3 2'/%3E%3C/svg%3E")}
+body[data-page="dashboard"] .page-main .quick-card[href$="page=signalement-stats"] .quick-num{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231477d4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M22 20H2'/%3E%3C/svg%3E")}
+@media(max-width:900px){
+  body[data-page="dashboard"] .page-main .aq-hero{grid-template-columns:1fr;padding:26px 20px}
+  .aq-atouts{grid-template-columns:1fr}.aq-atouts a+a{border-left:0;border-top:1px solid #e8f1fb}
+}
+body[data-page="dashboard"] .page-main .admin-content{overflow:visible}
+
+/* Bouton Déconnexion (barre du haut, toutes les pages) */
+.page-header .aq-logout{display:inline-flex;align-items:center;gap:7px;margin-left:14px;padding:8px 16px;border-radius:999px;border:1px solid #f4c7c7;background:#fff;color:#c0392b;font-size:13px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
+.page-header .aq-logout:hover{background:#c0392b;border-color:#c0392b;color:#fff}
+.page-header .aq-logout svg{width:16px;height:16px}
+@media(max-width:620px){.page-header .aq-logout{margin-left:6px;padding:8px}.page-header .aq-logout span{display:none}}

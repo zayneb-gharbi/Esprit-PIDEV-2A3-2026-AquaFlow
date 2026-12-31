@@ -1,0 +1,67 @@
+/* signalements.css : module signalements (charge apres nova.css, memes tokens) */
+.status.status-a_traiter { background: var(--st-pending-bg); color: var(--st-pending-fg); }
+.status.status-attribue  { background: var(--st-progress-bg); color: var(--st-progress-fg); }
+.status.status-en_cours  { background: var(--st-todo-bg); color: var(--st-todo-fg); }
+.status.status-resolu    { background: var(--st-done-bg); color: var(--st-done-fg); }
+
+.sub { margin-top: 4px; }
+.title-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.title-line h1 { margin: 0; }
+.sec { font-size: 15px; font-weight: 800; margin: 24px 0 8px; color: var(--ink-900); }
+td small, .hint { color: var(--ink-500); font-size: 12.5px; }
+.hint { margin-top: 6px; }
+.btn-light { background: #fff; color: var(--ink-900); border: 1px solid var(--border); box-shadow: none; }
+.btn-sm { display: inline-flex; align-items: center; }
+
+/* onglets Tous / Non resolus / Resolus */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.chip { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13px; color: var(--ink-700); }
+.chip span { margin-left: 6px; color: var(--ink-400); }
+.chip.active { background: var(--teal-50); border-color: var(--teal-500); color: var(--teal-700); }
+
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.filters input[type=search] { flex: 1; min-width: 220px; }
+.filters input, .filters select { height: 42px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--r-md); background: #fff; color: var(--ink-900); }
+.filters button { height: 42px; }
+
+/* statut en 4 etapes (vraie sequence) */
+.steps { display: flex; gap: 6px; list-style: none; padding: 0; margin: 20px 0; }
+.steps li { flex: 1; text-align: center; padding-top: 10px; border-top: 4px solid var(--border-soft); font-size: 12px; font-weight: 700; color: var(--ink-400); }
+.steps li.on { color: var(--teal-700); border-color: var(--teal-500); }
+
+.meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 0; }
+.meta > div { padding: 12px 0; border-bottom: 1px solid var(--border-soft); min-width: 0; }
+.meta .wide { grid-column: 1 / -1; }
+.meta dt { font-size: 12px; font-weight: 600; color: var(--ink-400); }
+.meta dd { margin: 2px 0 0; font-weight: 600; color: var(--ink-900); overflow-wrap: anywhere; }
+.photo { display: block; max-width: 100%; max-height: 280px; margin-top: 12px; border-radius: var(--r-md); border: 1px solid var(--border); }
+
+.actions { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.actions form { margin: 0; }
+.actions label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ink-900); }
+.actions select { height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: #fff; min-width: 220px; }
+.note { margin-top: 18px; padding: 12px 14px; background: var(--teal-50); color: var(--teal-700); border-radius: var(--r-md); font-weight: 600; }
+
+/* historique */
+.tl { list-style: none; padding: 0; margin: 6px 0 0; }
+.tl li { position: relative; padding: 0 0 16px 20px; margin-left: 5px; border-left: 2px solid var(--border-soft); }
+.tl li::before { content: ""; position: absolute; left: -6px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--teal-500); }
+.tl small { display: block; color: var(--ink-400); font-size: 12px; }
+
+/* statistiques */
+.bar-row { display: grid; grid-template-columns: 170px 1fr 32px; gap: 12px; align-items: center; margin: 12px 0; }
+.bar { height: 10px; border-radius: 99px; background: var(--border-soft); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--teal-500); border-radius: 99px; }
+
+/* formulaire */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.form-group textarea { width: 100%; font-family: inherit; padding: 12px 15px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); font-size: 13px; resize: vertical; outline: none; }
+.form-group textarea:focus { border-color: var(--teal-500); box-shadow: 0 0 0 3px rgba(20,184,166,.18); }
+.form-group input[type=file] { height: auto; padding: 10px 12px; }
+.form-group .has-error { border-color: var(--danger); }
+.field-error:empty { display: none; }
+
+@media (max-width: 720px) {
+    .meta, .grid2 { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 110px 1fr 28px; }
+}
